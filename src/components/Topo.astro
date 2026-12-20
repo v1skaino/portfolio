@@ -10,8 +10,8 @@
  * - A troca de texto entre idiomas vem das View Transitions (view-transition-name em nav e .hero).
  */
 import Onda from './Onda.astro';
-import { pessoa } from '../data/pessoa';
-import { idiomas, rotaDe, siglas, t, type Idioma } from '../i18n';
+import { arquivoCurriculo, pessoa, rotaCurriculo } from '../data/pessoa';
+import { idiomas, preencher, rotaDe, siglas, t, type Idioma } from '../i18n';
 import { camadasHero } from '../scripts/ondas';
 import '../styles/secoes/topo.css';
 
@@ -21,6 +21,7 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+const baixarCv = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
 
 const menu = [
   { href: '#experiencia', texto: d.nav.experiencia },
@@ -53,6 +54,11 @@ const locale = { pt: 'pt-BR', en: 'en', es: 'es' } as const;
     <ul class="menu" id="menu">
       {menu.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
     </ul>
+    <div class="acoes-topo">
+    <a class="cv-topo" href={rotaCurriculo(idioma)} download={arquivoCurriculo(idioma)} aria-label={baixarCv}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+      <span>{d.contato.links.curriculo.titulo}</span>
+    </a>
     <div class="idioma seletor" role="group" aria-label={d.a11y.idioma}>
       <i class="gota" aria-hidden="true"></i>
       {
@@ -69,6 +75,7 @@ const locale = { pt: 'pt-BR', en: 'en', es: 'es' } as const;
           </a>
         ))
       }
+    </div>
     </div>
   </nav>
   <div class="hero">

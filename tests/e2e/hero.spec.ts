@@ -228,3 +228,18 @@ test.describe('movimento', () => {
     await contexto.close();
   });
 });
+
+test.describe('botão do currículo no topo', () => {
+  for (const [rota, idioma] of [['/', 'pt'], ['/en/', 'en'], ['/es/', 'es']] as const) {
+    test(`em ${rota} baixa o PDF do idioma ${idioma}`, async ({ page, request }) => {
+      await page.goto(rota);
+      const cv = page.locator('nav .cv-topo');
+      await expect(cv).toBeVisible();
+      await expect(cv).toHaveAttribute('href', `/curriculo-lucas-viscaino-${idioma}.pdf`);
+      await expect(cv).toHaveAttribute('download', `curriculo-lucas-viscaino-${idioma}.pdf`);
+      await expect(cv).toHaveAttribute('aria-label', /.+/);
+      const resposta = await request.get(`/curriculo-lucas-viscaino-${idioma}.pdf`);
+      expect(resposta.status()).toBe(200);
+    });
+  }
+});

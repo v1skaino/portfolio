@@ -160,9 +160,75 @@
 }
 
 /* ---------- seletor de idioma com a "gota" ---------- */
-.topo .seletor {
+/* ---------- currículo + seletor, à direita do menu ---------- */
+.topo .acoes-topo {
   grid-column: 3;
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topo .cv-topo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.35s, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.topo .cv-topo svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Mesmo preenchimento da esquerda pra direita do botão "Contato" do hero. */
+.topo .cv-topo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.topo .cv-topo:hover,
+.topo .cv-topo:focus-visible {
+  color: var(--o1);
+}
+.topo .cv-topo:hover::before,
+.topo .cv-topo:focus-visible::before {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topo .cv-topo:hover svg {
+    animation: cv-desce 0.6s ease;
+  }
+}
+@keyframes cv-desce {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topo .cv-topo,
+  .topo .cv-topo::before {
+    transition: none;
+  }
+}
+
+.topo .seletor {
   position: relative;
   display: flex;
   gap: 2px;
@@ -229,8 +295,19 @@
     justify-content: space-between;
     align-items: center;
   }
-  .topo .seletor {
+  .topo .seletor,
+  .topo .cv-topo {
     z-index: 31;
+  }
+  /* No celular o botão do currículo vira só o ícone (o nome fica no aria-label). */
+  .topo .cv-topo {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .topo .cv-topo span {
+    display: none;
   }
   .topo .hero {
     padding: 52px 0 8px;
