@@ -1,18 +1,21 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Porta configurável pra várias cópias do projeto testarem ao mesmo tempo sem se misturar.
+const porta = Number(process.env.PORTA ?? 4321);
+
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:4321',
+    baseURL: `http://localhost:${porta}`,
     // Navegador em português por padrão, pra raiz não redirecionar pela detecção de idioma.
     locale: 'pt-BR',
   },
   webServer: {
-    command: 'npm run preview',
-    url: 'http://localhost:4321',
-    reuseExistingServer: !process.env.CI,
+    command: `npx astro preview --port ${porta} --ignore-lock`,
+    url: `http://localhost:${porta}`,
+    reuseExistingServer: !process.env.CI && !process.env.PORTA,
     timeout: 60_000,
   },
   projects: [
