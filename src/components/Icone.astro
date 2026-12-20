@@ -1,0 +1,43 @@
+---
+/**
+ * Logo de uma tecnologia como <svg> inline, montado NO BUILD (nenhuma requisição externa).
+ * - `simple`: path do pacote simple-icons (viewBox 24x24, fill="currentColor").
+ * - `arquivo`: SVG de src/icons/{nome}.svg (java do devicon; openclaw próprio, em traço).
+ * A cor vem de `color` no CSS de quem usa (ex.: `.lg { color: var(--o2) }`).
+ *
+ * Uso: <Icone tech={tech} class="lg" />
+ */
+import * as simpleIcons from 'simple-icons';
+import type { Tech } from '../data/stack';
+import java from '../icons/java.svg?raw';
+import openclaw from '../icons/openclaw.svg?raw';
+
+interface Props {
+  tech: Tech;
+  class?: string;
+}
+
+const { tech, class: classe } = Astro.props;
+
+const arquivos: Record<'java' | 'openclaw', string> = { java, openclaw };
+
+type SimpleIcon = { slug: string; path: string };
+const porSlug = new Map<string, SimpleIcon>();
+for (const valor of Object.values(simpleIcons) as unknown[]) {
+  const icone = valor as Partial<SimpleIcon> | null;
+  if (icone && typeof icone.slug === 'string' && typeof icone.path === 'string') {
+    porSlug.set(icone.slug, icone as SimpleIcon);
+  }
+}
+
+let svg: string;
+const atributos = `aria-hidden="true" focusable="false"${classe ? ` class="${classe}"` : ''}`;
+if (tech.icone.tipo === 'simple') {
+  const icone = porSlug.get(tech.icone.slug);
+  if (!icone) throw new Error(`Ícone do simple-icons não encontrado: ${tech.icone.slug} (${tech.nome})`);
+  svg = `<svg ${atributos} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="${icone.path}"/></svg>`;
+} else {
+  svg = arquivos[tech.icone.nome].trim().replace(/^<svg\b/, `<svg ${atributos}`);
+}
+---
+<Fragment set:html={svg} />

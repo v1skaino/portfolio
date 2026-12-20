@@ -1,9 +1,14 @@
 ---
 /**
- * STUB do esqueleto (Fase A). Preenchido pela Task 7 (Faixa "Além do código": letreiro de soft skills; sem id) do plano
- * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
- * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ * Faixa "Além do código" (Task 7): faixa índigo com ondas em camadas entrando e saindo e
+ * duas linhas de soft skills em letreiro (sentidos opostos, pausam no hover). Sem id.
+ * Portado de docs/prototipo/pagina.html. Ids/ordem em src/data/softskills.ts; textos em `faixa.*`.
+ *
+ * Acessibilidade: o letreiro (itens duplicados pro loop sem emenda) é aria-hidden; a lista
+ * escondida `.sr-only` traz as 10 soft skills uma vez só.
+ * Movimento: o letreiro só anda com prefers-reduced-motion: no-preference (CSS puro, sem JS).
  */
+import { linhaDeBaixo, linhaDeCima, softskills } from '../data/softskills';
 import { t, type Idioma } from '../i18n';
 
 interface Props {
@@ -12,7 +17,138 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+
+const nomes = (ids: typeof softskills) => ids.map((id) => d.faixa.softskills[id]);
+const cima = nomes(linhaDeCima);
+const baixo = nomes(linhaDeBaixo);
+const idLista = `softskills-${idioma}`;
+
+/** Três camadas da borda, de trás pra frente (protótipo). */
+const camadas = [
+  { d: 'M0 44 C 150 8, 300 80, 450 44 S 750 8, 900 44 S 1100 80, 1200 40 V80 H0Z', cor: 'var(--o3)' },
+  { d: 'M0 52 C 160 20, 320 84, 480 50 S 780 16, 940 50 S 1120 78, 1200 50 V80 H0Z', cor: 'var(--o2)' },
+  { d: 'M0 60 C 200 30, 350 92, 600 58 S 1000 30, 1200 62 V80 H0Z', cor: 'var(--o1)' },
+];
 ---
 <div class="faixa">
-  <p class="chamada">{d.faixa.chamada}</p>
+  <svg class="borda cima" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {camadas.map((c) => <path d={c.d} fill={c.cor} />)}
+  </svg>
+  <div class="miolo">
+    <p class="chamada">{d.faixa.chamada}</p>
+    <span class="sr-only" id={idLista}>{d.a11y.softskills}</span>
+    <ul class="sr-only" aria-labelledby={idLista}>
+      {softskills.map((id) => <li>{d.faixa.softskills[id]}</li>)}
+    </ul>
+    <div class="letreiro um" aria-hidden="true">
+      {[...cima, ...cima].map((nome) => <span>{nome}</span>)}
+    </div>
+    <div class="letreiro dois" aria-hidden="true">
+      {[...baixo, ...baixo].map((nome) => <span>{nome}</span>)}
+    </div>
+  </div>
+  <svg class="borda baixo" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {camadas.map((c) => <path d={c.d} fill={c.cor} />)}
+  </svg>
 </div>
+
+<style>
+  .faixa {
+    position: relative;
+    background: var(--o1);
+    color: #fff;
+  }
+  .borda {
+    display: block;
+    width: 100%;
+    height: 80px;
+    background: var(--fundo);
+  }
+  .borda.baixo {
+    transform: scaleY(-1);
+  }
+  .miolo {
+    padding: 28px 0 36px;
+    overflow: hidden;
+  }
+  .chamada {
+    text-align: center;
+    font-size: 17px;
+    color: var(--o3);
+    margin-bottom: 26px;
+  }
+  .letreiro {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .letreiro + .letreiro {
+    margin-top: 14px;
+  }
+  .letreiro span {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    padding: 0 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 56px;
+  }
+  .letreiro span::after {
+    content: '';
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--o2);
+    display: inline-block;
+  }
+  .letreiro.dois span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--o3);
+  }
+  .letreiro.dois span::after {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--o3);
+  }
+  @keyframes letreiro {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes letreiro-inv {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .letreiro.um {
+      animation: letreiro 60s linear infinite;
+    }
+    .letreiro.dois {
+      animation: letreiro-inv 70s linear infinite;
+    }
+    .faixa:hover .letreiro {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .borda {
+      height: 50px;
+    }
+    .letreiro span {
+      font-size: 34px;
+      padding: 0 14px;
+      gap: 28px;
+    }
+    .letreiro span::after {
+      width: 9px;
+      height: 9px;
+    }
+  }
+</style>
