@@ -1,0 +1,13 @@
+{
+  "name": "Lucas Viscaino",
+  "short_name": "Viscaino",
+  "description": "Lucas Viscaino, desenvolvedor full stack.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f6fc",
+  "theme_color": "#2b2f7a",
+  "icons": [
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
