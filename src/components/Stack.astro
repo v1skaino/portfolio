@@ -1,10 +1,13 @@
 ---
 /**
- * STUB do esqueleto (Fase A). Preenchido pela Task 7 (Stack: mosaico de logos e filtros) do plano
- * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
- * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ * Stack (Task 7): mosaico de 28 logos (7 colunas, 4 no celular), filtros por área com
+ * contagem e a frase do "+" pontilhado. Portado de docs/prototipo/pagina.html.
+ * Dados em src/data/stack.ts; textos em `stack.*` e `a11y.*` do dicionário.
+ * Logos inline via <Icone> (montados no build, sem CDN). Comportamento em src/scripts/stack.ts.
  */
-import { t, type Idioma } from '../i18n';
+import { areas, contarPorArea, stack, type Area } from '../data/stack';
+import { negrito, preencher, t, type Idioma } from '../i18n';
+import Icone from './Icone.astro';
 
 interface Props {
   idioma: Idioma;
@@ -12,7 +15,317 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+
+const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
+  { id: 'todas', rotulo: d.stack.todas, total: stack.length },
+  ...areas.map((area) => ({ id: area, rotulo: d.stack.areas[area], total: contarPorArea(area) })),
+];
 ---
 <section class="stack" id="stack" aria-labelledby="t-stack">
-  <h2 id="t-stack">{d.stack.titulo}</h2>
+  <div class="stack-dentro">
+    <div class="stack-cabeca">
+      <h2 id="t-stack">{d.stack.titulo}</h2>
+      <p>{d.stack.subtitulo}</p>
+    </div>
+    <div class="mosaico-wrap">
+      <div class="filtros" role="group" aria-label={d.a11y.filtrarArea}>
+        {
+          filtros.map((f) => (
+            <button type="button" aria-pressed={f.id === 'todas' ? 'true' : 'false'} data-f={f.id}>
+              {f.rotulo}
+              <small aria-hidden="true">{f.total}</small>
+              <span class="sr-only">{`, ${preencher(d.a11y.contagem, { n: f.total })}`}</span>
+            </button>
+          ))
+        }
+      </div>
+      <ul class="mosaico" id="mosaico">
+        {
+          stack.map((tech) => (
+            <li data-a={tech.areas.join(' ')}>
+              <span class="lg">
+                <Icone tech={tech} />
+              </span>
+              <span class="nm">{tech.nome}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="proxima-tech">
+        <span class="mais-tile" aria-hidden="true"></span>
+        <span set:html={negrito(d.stack.proxima)} />
+      </p>
+    </div>
+  </div>
 </section>
+
+<script>
+  import '../scripts/stack';
+</script>
+
+<style>
+  .stack {
+    padding: 56px 64px 80px;
+  }
+  /* Mesma largura útil do protótipo (site de 1232px dentro da moldura de 1280). */
+  .stack-dentro {
+    max-width: 1104px;
+    margin: 0 auto;
+  }
+  .stack-cabeca {
+    padding-left: 120px;
+  }
+  .stack-cabeca h2 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--forte);
+  }
+  .stack-cabeca p {
+    font-size: 19px;
+    color: var(--sec);
+    margin-top: 8px;
+  }
+
+  /* ---------- filtros ---------- */
+  .mosaico-wrap {
+    margin: 44px 0 0 120px;
+  }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* Sem JS os botões não fariam nada: some com eles e o mosaico fica inteiro. */
+  :global(html:not(.js)) .filtros {
+    display: none;
+  }
+  .filtros button {
+    font: 600 15px var(--font-sans);
+    border: 0;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--o4);
+    color: var(--forte);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .filtros button small {
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--forte);
+    padding: 1px 8px;
+    border-radius: 999px;
+    transition: background 0.25s;
+  }
+  .filtros button:hover {
+    background: #cfd2f2;
+  }
+  .filtros button[aria-pressed='true'] {
+    background: var(--o2);
+    color: #fff;
+  }
+  .filtros button[aria-pressed='true'] small {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  /* ---------- mosaico ---------- */
+  .mosaico {
+    list-style: none;
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+  }
+  .mosaico li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 22px 8px 18px;
+    border-radius: 20px;
+    text-align: center;
+    transition:
+      opacity 0.35s,
+      filter 0.35s,
+      transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+      background 0.25s;
+  }
+  .lg {
+    display: block;
+    width: 44px;
+    height: 44px;
+    color: var(--o2);
+    transition:
+      color 0.25s,
+      transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .lg :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .nm {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    line-height: 1.25;
+  }
+  .mosaico li:hover {
+    background: #fff;
+    transform: translateY(-4px);
+  }
+  .mosaico li:hover .lg {
+    color: var(--o1);
+  }
+  .mosaico.filtrando li {
+    opacity: 0.16;
+    filter: grayscale(1);
+  }
+  .mosaico.filtrando li.sim {
+    opacity: 1;
+    filter: none;
+    background: #fff;
+    transform: scale(1.04);
+  }
+  /* Entrada em onda diagonal: escondido só com JS e sem "reduzir movimento". */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .mosaico li.espera {
+      opacity: 0;
+      transform: translateY(18px) scale(0.9);
+    }
+    .mosaico li.chegou {
+      transition:
+        opacity 0.5s ease,
+        transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+        filter 0.35s,
+        background 0.25s;
+      transition-delay: var(--atraso);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mosaico li,
+    .lg,
+    .filtros button,
+    .filtros button small {
+      transition: none !important;
+    }
+  }
+
+  /* ---------- frase do "+" ---------- */
+  .proxima-tech {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--div);
+    font-size: 17px;
+    color: var(--sec);
+    line-height: 1.5;
+  }
+  .proxima-tech :global(b) {
+    color: var(--forte);
+    font-weight: 600;
+  }
+  .mais-tile {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    border: 2px dashed var(--o3);
+    position: relative;
+  }
+  .mais-tile::before,
+  .mais-tile::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--o2);
+    transform: translate(-50%, -50%);
+  }
+  .mais-tile::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mais-tile {
+      animation: respira 2.8s ease-in-out infinite;
+    }
+  }
+  @keyframes respira {
+    50% {
+      border-color: var(--o2);
+      transform: rotate(6deg);
+    }
+  }
+
+  /* ---------- celular ---------- */
+  @media (max-width: 760px) {
+    .stack {
+      padding: 40px 20px 56px;
+    }
+    .stack-cabeca {
+      padding-left: 0;
+    }
+    .stack-cabeca h2 {
+      font-size: 36px;
+    }
+    .stack-cabeca p {
+      font-size: 17px;
+    }
+    .mosaico-wrap {
+      margin: 28px 0 0;
+    }
+    .filtros {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      /* Vai até a borda da tela; o respiro de 6px evita cortar o anel de foco. */
+      margin: -6px -20px -6px -6px;
+      padding: 6px 20px 6px 6px;
+      scrollbar-width: none;
+    }
+    .filtros::-webkit-scrollbar {
+      display: none;
+    }
+    .filtros button {
+      flex: none;
+      font-size: 14px;
+      padding: 9px 14px;
+    }
+    .mosaico {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 24px;
+    }
+    .mosaico li {
+      padding: 14px 2px 12px;
+      gap: 8px;
+      border-radius: 16px;
+      min-width: 0;
+    }
+    .lg {
+      width: 32px;
+      height: 32px;
+    }
+    .nm {
+      font-size: 11.5px;
+      overflow-wrap: anywhere;
+    }
+    .proxima-tech {
+      font-size: 15px;
+      gap: 14px;
+    }
+  }
+</style>
