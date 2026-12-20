@@ -1,10 +1,19 @@
 ---
 /**
- * STUB do esqueleto (Fase A). Preenchido pela Task 8 (Formação: foto do campus, selo da Uniso, Aluno Top) do plano
- * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
- * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ * Formação (Task 8): foto do campus com revelação de baixo pra cima + zoom, selo circular
+ * da Uniso no canto e, à direita, curso, período, frase e o bloco "Aluno Top" com brilho.
+ * Portado de docs/prototipo/pagina.html (#formacao). Textos: dicionário `formacao`.
+ *
+ * A seção ganha `.visto` via src/scripts/revelar.ts ([data-revelar]). Os estados escondidos
+ * da entrada só valem sob html.js + prefers-reduced-motion: no-preference.
  */
-import { t, type Idioma } from '../i18n';
+import { Picture } from 'astro:assets';
+import { formacao } from '../data/carreira';
+import { fotosFormacao } from '../data/sobre';
+import campus from '../assets/fotos/uniso-predio.webp';
+import logo from '../assets/fotos/uniso-logo.png';
+import premio from '../assets/fotos/uniso-top.jpeg';
+import { preencher, t, type Idioma } from '../i18n';
 
 interface Props {
   idioma: Idioma;
@@ -12,7 +21,313 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: formacao.fim });
 ---
-<section class="formacao" id="formacao" aria-labelledby="t-form">
-  <h2 id="t-form">{d.formacao.titulo}</h2>
+<section class="formacao" id="formacao" aria-labelledby="t-form" data-revelar>
+  <div class="form-grade">
+    <div class="form-foto">
+      <div class="moldura">
+        <Picture
+          src={campus}
+          formats={['avif', 'webp']}
+          widths={[600, 1200]}
+          sizes="(max-width: 760px) 100vw, 600px"
+          alt={d.formacao.alt.campus}
+          style={`object-position:${fotosFormacao.campus.posicao}`}
+        />
+      </div>
+      <div class="selo-uniso">
+        <Picture
+          src={logo}
+          formats={['avif', 'webp']}
+          widths={[76, 152]}
+          sizes="76px"
+          alt={d.formacao.alt.logo}
+        />
+      </div>
+    </div>
+    <div class="form-texto">
+      <h2 id="t-form">{d.formacao.titulo}</h2>
+      <h3>{d.formacao.curso}</h3>
+      <div class="form-meta"><span>{formacao.instituicao}</span><span class="dura-f">{periodo}</span></div>
+      <p>{d.formacao.texto}</p>
+      <div class="aluno-top">
+        <div class="at-img">
+          <Picture
+            src={premio}
+            formats={['avif', 'webp']}
+            widths={[76, 152]}
+            sizes="76px"
+            alt={d.formacao.alt.premio}
+          />
+        </div>
+        <div><b>{d.formacao.premio.titulo}</b><span>{d.formacao.premio.texto}</span></div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<script>
+  import '../scripts/revelar';
+</script>
+
+<style>
+  .formacao {
+    padding: 72px 64px 120px;
+  }
+  .form-grade {
+    margin-left: 120px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .form-foto {
+    position: relative;
+  }
+  .moldura {
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    box-shadow: 0 30px 60px -30px rgba(43, 47, 122, 0.55);
+    position: relative;
+  }
+  .moldura::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(43, 47, 122, 0.35));
+  }
+  .moldura :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .selo-uniso {
+    position: absolute;
+    right: -26px;
+    bottom: -26px;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow:
+      0 14px 30px -12px rgba(43, 47, 122, 0.45),
+      0 0 0 8px var(--fundo);
+  }
+  .selo-uniso :global(img) {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+  }
+  .form-texto h2 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--forte);
+  }
+  .form-texto h3 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--forte);
+    line-height: 1.15;
+    margin-top: 26px;
+  }
+  .form-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 17px;
+    color: var(--sec);
+  }
+  .form-meta .dura-f {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--forte);
+    background: var(--o4);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .form-texto p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--corpo);
+    margin-top: 18px;
+    max-width: 30em;
+  }
+
+  /* ---------- Aluno Top ---------- */
+  .aluno-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+    padding: 14px 22px 14px 14px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px var(--div),
+      0 18px 36px -24px rgba(43, 47, 122, 0.45);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .at-img {
+    width: 76px;
+    height: 76px;
+    border-radius: 16px;
+    overflow: hidden;
+    flex: none;
+    position: relative;
+    transform: rotate(-4deg);
+    box-shadow: 0 10px 20px -10px rgba(43, 47, 122, 0.6);
+  }
+  .at-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Faixa de brilho (keyframes `brilho` em global.css). */
+  .at-img::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    left: -70%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  }
+  .aluno-top b {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--forte);
+    letter-spacing: -0.01em;
+  }
+  .aluno-top span {
+    display: block;
+    font-size: 15px;
+    color: var(--sec);
+    margin-top: 2px;
+  }
+
+  /* ---------- entrada (só com JS e sem "reduzir movimento") ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .formacao .moldura {
+      clip-path: inset(100% 0 0 0 round 28px);
+    }
+    :global(html.js) .formacao .moldura :global(img) {
+      transform: scale(1.12);
+    }
+    :global(html.js) .formacao .selo-uniso {
+      transform: scale(0) rotate(-40deg);
+    }
+    :global(html.js) .formacao .form-texto > * {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    :global(html.js) .formacao .at-img {
+      transform: rotate(-20deg) scale(0.6);
+      opacity: 0;
+    }
+
+    :global(html.js) .formacao.visto .moldura {
+      clip-path: inset(0 0 0 0 round 28px);
+      transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+    :global(html.js) .formacao.visto .moldura :global(img) {
+      transform: none;
+      transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    :global(html.js) .formacao.visto .selo-uniso {
+      transform: none;
+      transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) 0.8s;
+    }
+    :global(html.js) .formacao.visto .form-texto > * {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    :global(html.js) .formacao.visto .form-texto > :nth-child(2) {
+      transition-delay: 0.1s;
+    }
+    :global(html.js) .formacao.visto .form-texto > :nth-child(3) {
+      transition-delay: 0.2s;
+    }
+    :global(html.js) .formacao.visto .form-texto > :nth-child(4) {
+      transition-delay: 0.3s;
+    }
+    :global(html.js) .formacao.visto .form-texto > :nth-child(5) {
+      transition-delay: 0.45s;
+    }
+    :global(html.js) .formacao.visto .at-img {
+      transform: rotate(-4deg);
+      opacity: 1;
+      transition:
+        transform 0.8s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s,
+        opacity 0.4s ease 0.9s;
+    }
+    :global(html.js) .formacao.visto .at-img::after {
+      animation: brilho 1.2s ease 1.7s 1 forwards;
+    }
+    :global(html.js) .formacao.visto .aluno-top:hover .at-img {
+      transform: rotate(0) scale(1.06);
+      transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+  }
+
+  /* ---------- celular ---------- */
+  @media (max-width: 760px) {
+    .formacao {
+      padding: 48px 20px 64px;
+    }
+    .form-grade {
+      grid-template-columns: 1fr;
+      gap: 44px;
+      margin-left: 0;
+    }
+    .selo-uniso {
+      width: 80px;
+      height: 80px;
+      right: 12px;
+      bottom: -30px;
+    }
+    .selo-uniso :global(img) {
+      width: 58px;
+      height: 58px;
+    }
+    .form-texto h2 {
+      font-size: 36px;
+    }
+    .form-texto h3 {
+      font-size: 24px;
+      margin-top: 16px;
+    }
+    .form-texto p {
+      font-size: 16px;
+    }
+    .aluno-top {
+      width: 100%;
+      padding: 12px;
+      gap: 14px;
+    }
+    .at-img {
+      width: 64px;
+      height: 64px;
+    }
+    .aluno-top b {
+      font-size: 17px;
+    }
+    .aluno-top span {
+      font-size: 14px;
+    }
+  }
+</style>
