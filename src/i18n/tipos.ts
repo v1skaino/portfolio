@@ -205,7 +205,7 @@ export interface Dicionario {
     menuPrincipal: string;
     /** aria-label do grupo do seletor PT/EN/ES. */
     idioma: string;
-    /** aria-label de cada link do seletor, no idioma da página. */
+    /** aria-label de cada link do seletor, no idioma da página. Começa pela sigla visível (PT/EN/ES). */
     verEm: Record<Idioma, string>;
     /** aria-label do grupo de filtros da Stack. */
     filtrarArea: string;
@@ -215,9 +215,12 @@ export interface Dicionario {
     softskills: string;
     /** Sufixo escondido de links externos. */
     novaAba: string;
-    /** aria-label do link de download do currículo. `{idioma}` = nome do idioma da página. */
-    baixarCurriculo: string;
-    /** Nome do idioma da página, usado em `baixarCurriculo`. */
+    /**
+     * Complemento escondido dos links do currículo, depois do texto visível ("Currículo",
+     * "PDF de uma página"), pra o nome acessível conter o que se vê. `{idioma}` = `nomeIdioma`.
+     */
+    baixarEm: string;
+    /** Nome do idioma da página, usado em `baixarEm`. */
     nomeIdioma: string;
     /** aria-label do link "Voltar ao topo". */
     voltarTopo: string;

@@ -134,7 +134,8 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
     color: #fff;
   }
   .filtros button[aria-pressed='true'] small {
-    background: rgba(255, 255, 255, 0.22);
+    /* 0.12 (e não 0.22): branco sobre o fundo resultante fica em 4,8:1, acima do mínimo AA. */
+    background: rgba(255, 255, 255, 0.12);
     color: #fff;
   }
 

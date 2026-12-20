@@ -21,7 +21,7 @@ const d = t(idioma);
 const c = d.contato;
 const ano = new Date().getFullYear();
 const direitos = preencher(negrito(c.rodape.direitos), { ano: `<span data-ano-atual>${ano}</span>` });
-const baixar = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
+const baixar = preencher(d.a11y.baixarEm, { idioma: d.a11y.nomeIdioma });
 ---
 <footer class="fim-b foco-claro" id="contato" aria-labelledby="t-contato">
   <Onda camadas={camadasContato} class="fb-ondas" />
@@ -51,11 +51,11 @@ const baixar = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
           </a>
         </li>
         <li>
-          <a href={rotaCurriculo(idioma)} download={arquivoCurriculo(idioma)} type="application/pdf" aria-label={baixar} class="baixar">
+          <a href={rotaCurriculo(idioma)} download={arquivoCurriculo(idioma)} type="application/pdf" class="baixar">
             <span class="lic">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
             </span>
-            <span class="txt"><b>{c.links.curriculo.titulo}</b><small>{c.links.curriculo.detalhe}</small></span>
+            <span class="txt"><b>{c.links.curriculo.titulo}</b><small>{c.links.curriculo.detalhe}</small><span class="sr">{` (${baixar})`}</span></span>
             <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg>
           </a>
         </li>

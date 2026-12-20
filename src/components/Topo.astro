@@ -21,7 +21,8 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
-const baixarCv = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
+// Nome acessível começa pelo texto visível ("Currículo"), exigência do Lighthouse.
+const baixarCv = `${d.contato.links.curriculo.titulo}: ${preencher(d.a11y.baixarEm, { idioma: d.a11y.nomeIdioma })}`;
 
 const menu = [
   { href: '#experiencia', texto: d.nav.experiencia },
