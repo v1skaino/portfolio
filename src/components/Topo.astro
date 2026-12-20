@@ -1,11 +1,19 @@
 ---
 /**
- * STUB do esqueleto (Fase A). Preenchido pela Task 5 (Hero: menu, seletor de idioma, ondas) do plano
- * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
- * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ * Topo do site (Task 5): menu, seletor de idioma, hero e ondas.
+ * Portado de docs/prototipo/pagina.html (<header class="topo">). CSS em src/styles/secoes/topo.css.
+ *
+ * - Menu: links pras seções. No celular vira o botão .hamb com a tela em círculo (src/scripts/menu.ts).
+ *   Sem JS, o botão some e os links aparecem em linha.
+ * - Seletor: links pras rotas de cada idioma (role="button" + aria-pressed). src/scripts/seletor.ts
+ *   mantém o #hash da seção mais perto do centro, grava localStorage.idioma e anima a gota.
+ * - A troca de texto entre idiomas vem das View Transitions (view-transition-name em nav e .hero).
  */
+import Onda from './Onda.astro';
 import { pessoa } from '../data/pessoa';
-import { t, type Idioma } from '../i18n';
+import { idiomas, rotaDe, siglas, t, type Idioma } from '../i18n';
+import { camadasHero } from '../scripts/ondas';
+import '../styles/secoes/topo.css';
 
 interface Props {
   idioma: Idioma;
@@ -13,8 +21,71 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+
+const menu = [
+  { href: '#experiencia', texto: d.nav.experiencia },
+  { href: '#stack', texto: d.nav.stack },
+  { href: '#sobre', texto: d.nav.sobre },
+  { href: '#contato', texto: d.nav.contato },
+];
+const locale = { pt: 'pt-BR', en: 'en', es: 'es' } as const;
 ---
-<header class="topo" id="topo">
-  <h1>{pessoa.nome}</h1>
-  <p>{d.hero.subtitulo}</p>
+<header class="topo foco-claro" id="topo">
+  <!-- Chegou pela troca de idioma (seletor.ts)? Pula a abertura: a View Transition já anima. -->
+  <script is:inline>
+    try {
+      if (sessionStorage.getItem('troca-idioma')) {
+        sessionStorage.removeItem('troca-idioma');
+        document.documentElement.classList.add('sem-abertura');
+      }
+    } catch (e) {}
+  </script>
+  <nav aria-label={d.a11y.menuPrincipal}>
+    <button
+      class="hamb"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu"
+      aria-label={d.a11y.abrirMenu}
+      data-abrir={d.a11y.abrirMenu}
+      data-fechar={d.a11y.fecharMenu}
+    ><i></i><i></i></button>
+    <ul class="menu" id="menu">
+      {menu.map((item) => <li><a href={item.href}>{item.texto}</a></li>)}
+    </ul>
+    <div class="idioma seletor" role="group" aria-label={d.a11y.idioma}>
+      <i class="gota" aria-hidden="true"></i>
+      {
+        idiomas.map((outro) => (
+          <a
+            href={rotaDe(outro)}
+            role="button"
+            aria-pressed={outro === idioma ? 'true' : 'false'}
+            aria-label={d.a11y.verEm[outro]}
+            hreflang={locale[outro]}
+            data-idioma={outro}
+          >
+            {siglas[outro]}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="onde">{d.hero.subtitulo}</p>
+      <h1>{pessoa.nome}</h1>
+      <p class="texto">{d.hero.frase}</p>
+      <div class="acoes">
+        <a class="p" href="#experiencia"><span>{d.hero.botaoExperiencia}</span></a>
+        <a class="s" href="#contato"><span>{d.hero.botaoContato}</span></a>
+      </div>
+    </div>
+  </div>
+  <Onda camadas={camadasHero} class="ondas-hero" />
 </header>
+
+<script>
+  import '../scripts/menu';
+  import '../scripts/seletor';
+</script>
