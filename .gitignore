@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.superpowers/
+
+# Astro / testes
+.astro/
+test-results/
+playwright-report/
+lighthouse.json

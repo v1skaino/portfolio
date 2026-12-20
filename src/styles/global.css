@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+@theme {
+  --color-o1: #2b2f7a;
+  --color-o2: #4e55c2;
+  --color-o3: #a7ace6;
+  --color-o4: #dfe1f6;
+  --color-fundo: #f6f6fc;
+  --color-texto: #2e3a59;
+  --color-sec: #6b7287;
+  --color-div: #e6e7f5;
+  --color-sobre: #ecedfa;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+:root {
+  --o1: #2b2f7a;
+  --o2: #4e55c2;
+  --o3: #a7ace6;
+  --o4: #dfe1f6;
+  --forte: #2b2f7a;
+  --fundo: #f6f6fc;
+  --texto: #2e3a59;
+  --sec: #6b7287;
+  --div: #e6e7f5;
+  --sobre: #ecedfa;
+}

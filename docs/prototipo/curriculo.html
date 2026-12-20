@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Viscaino - Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Figtree', Arial, sans-serif; background: #e9eaee; color: #2e3a59; }
+  .nota { max-width: 210mm; margin: 24px auto 12px; color: #6b7287; font-size: 14px; line-height: 1.5; }
+  .nota b { color: #2b2f7a; }
+  .folha { width: 210mm; height: 297mm; overflow: hidden; margin: 0 auto 32px; background: #fff; padding: 12mm 15mm 10mm; box-shadow: 0 20px 50px -25px rgba(43,47,122,.4); font-size: 9pt; line-height: 1.38; }
+  header { padding-bottom: 2pt; }
+  h1 { font-size: 17pt; font-weight: 700; color: #2b2f7a; letter-spacing: -0.02em; line-height: 1.1; }
+  .titulo { font-size: 10pt; font-weight: 600; color: #4e55c2; margin-top: 1pt; }
+  .contato { margin-top: 4pt; color: #4a5470; font-size: 8.6pt; }
+  .contato + .contato { margin-top: 1pt; }
+  .contato span + span::before { content: " | "; color: #a7ace6; }
+  h2 { font-size: 10pt; font-weight: 700; color: #2b2f7a; margin-top: 9pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #dfe1f6; }
+  p { margin-top: 3pt; }
+  .vaga { margin-top: 6pt; }
+  .vaga .cab { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .vaga h3 { font-size: 10pt; font-weight: 700; color: #2e3a59; }
+  .vaga .data { font-size: 9pt; color: #6b7287; white-space: nowrap; }
+  .vaga .emp { font-size: 9.4pt; color: #4e55c2; font-weight: 600; }
+  ul { margin: 2pt 0 0 12pt; }
+  li { margin-top: 1pt; }
+  li::marker { color: #4e55c2; }
+  .sub { font-size: 9pt; font-weight: 600; margin-top: 5pt; color: #2e3a59; }
+  .linha-cargo { margin-top: 4pt; }
+  .linha-cargo b { color: #2e3a59; }
+  .linha-cargo .data { float: right; font-size: 9pt; color: #6b7287; }
+  .comp p { margin-top: 1.5pt; }
+  .comp b { color: #2e3a59; }
+  @media print { body { background: #fff; } .nota { display: none; } .folha { box-shadow: none; margin: 0; } }
+</style>
+</head>
+<body>
+<p class="nota"><b>Currículo em página única (A4).</b> Nome e cargo menores, sem a linha do cabeçalho.</p>
+
+<main class="folha">
+  <header>
+    <h1>Lucas Viscaino</h1>
+    <div class="titulo">Desenvolvedor Full Stack</div>
+    <div class="contato">
+      <span>Sorocaba, SP, Brasil</span><span>custodio.viscaino@gmail.com</span><span>+55 15 98180-4807</span>
+    </div>
+    <div class="contato">
+      <span>linkedin.com/in/lucas-viscaino-713a6b223</span><span>github.com/v1skaino</span><span>viscaino.dev</span>
+    </div>
+  </header>
+
+  <h2>Resumo</h2>
+  <p>Desenvolvedor full stack com 5 anos de experiência em web, mobile e backend. Trabalho hoje com despacho de ambulâncias em tempo real e já atuei em projetos de bancos, governo, ERP e crédito. Fui arquiteto de front-end e líder técnico, sempre com foco em entender o produto e resolver problemas reais de negócio.</p>
+
+  <h2>Experiência</h2>
+
+  <div class="vaga">
+    <div class="cab"><h3>Software Engineer, Full Stack</h3><span class="data">mar. 2026 a atual</span></div>
+    <div class="emp">AmbuHelp | Remoto</div>
+    <p>Marketplace de transporte médico que conecta hospitais e operadoras a empresas de ambulância.</p>
+    <ul>
+      <li>Desenvolvimento da plataforma web das centrais de despacho (React, TypeScript, Vite), com acompanhamento de ocorrências e missões em tempo real, agenda e chat da equipe.</li>
+      <li>Desenvolvimento do app Android nativo dos motoristas (Kotlin), com gestão de missões, status ao vivo, localização e notificações.</li>
+      <li>Backend serverless orientado a domínio (Deno, PostgreSQL) para cotação, pagamentos, integração com fornecedores e notificações.</li>
+      <li>Observabilidade com Datadog (métricas, dashboards, logs e traces) e investigação de incidentes em produção.</li>
+      <li>Agentes de IA e o harness que os sustenta, integrados ao produto e ao fluxo do time; participação em decisões de arquitetura e padrões técnicos.</li>
+    </ul>
+  </div>
+
+  <div class="vaga">
+    <div class="cab"><h3>Desenvolvedor Sênior</h3><span class="data">jul. 2023 a fev. 2026</span></div>
+    <div class="emp">Ousion, fábrica de software | Sorocaba, SP</div>
+    <ul>
+      <li>Arquiteto de front-end e líder técnico de time, com foco na experiência de desenvolvimento (DevEx) e entrega contínua.</li>
+      <li>Criei por iniciativa própria o YehTime, ferramenta interna de controle de horas que substituiu o Toggl e foi adotada pela empresa inteira.</li>
+    </ul>
+    <p class="linha-cargo"><span class="data">nov. 2022 a jul. 2023</span><b>Desenvolvedor Pleno:</b> Padrões de código, code review e apoio na liderança do time.</p>
+    <p class="linha-cargo"><span class="data">jan. 2022 a nov. 2022</span><b>Desenvolvedor Júnior:</b> Desenvolvimento de aplicações web com React e TypeScript em projetos de clientes.</p>
+    <div class="sub">Principais projetos (mais de 20 na fábrica)</div>
+    <ul>
+      <li><b>Safra Cartões (via Orbitall):</b> app de internet banking em React Native.</li>
+      <li><b>UNO ERP:</b> arquiteto de front-end na migração de um ERP legado para Vue 3, com definição dos padrões de arquitetura.</li>
+      <li><b>Sinky:</b> desenvolvedor full stack em plataforma de análise de crédito e risco com IA.</li>
+      <li><b>BMP:</b> front-end do internet banking, no time de cobrança.</li>
+      <li><b>ALESP (via Atlantic Solutions):</b> front-end em jQuery e JavaScript para a Assembleia Legislativa de SP.</li>
+    </ul>
+  </div>
+
+  <h2>Formação</h2>
+  <div class="vaga">
+    <div class="cab"><h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3><span class="data">2021 a 2023</span></div>
+    <div class="emp">Universidade de Sorocaba (Uniso)</div>
+    <ul><li>Prêmio Aluno Top Uniso, como um dos destaques da turma.</li></ul>
+  </div>
+
+  <h2>Competências</h2>
+  <div class="comp">
+    <p><b>Front-end:</b> React, TypeScript, JavaScript, Next.js, Vue 3, Vite, Tailwind CSS, jQuery</p>
+    <p><b>Mobile:</b> Kotlin, Jetpack Compose, React Native, Flutter</p>
+    <p><b>Back-end:</b> Node.js, Deno, Hono, Supabase Edge Functions, Java, Spring Boot</p>
+    <p><b>Dados, cloud e observabilidade:</b> PostgreSQL, Supabase, Firebase, BigQuery, Datadog, OpenTelemetry, Docker, Git</p>
+    <p><b>IA:</b> agentes de IA, Claude Code, MCP, OpenClaw</p>
+    <p><b>Comportamentais:</b> visão de produto, resolução de problemas, liderança de time, comunicação, code review, mentoria, autonomia</p>
+  </div>
+
+  <h2>Idiomas</h2>
+  <p>Português: nativo | Inglês: intermediário</p>
+</main>
+</body>
+</html>
