@@ -112,16 +112,16 @@ README.md, docs/readme/*.png
 - `formatarMes(aaaamm: string, idioma: Idioma): string` — via `Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' })`, ex. pt `"mar. de 2026"` → normalizar pra `"mar. 2026"` (remover `" de "`)
 - `idiomaPreferido(linguagens: readonly string[], salvo: string | null): Idioma`
 
-- [ ] **Step 1: Testes** `datas.test.ts`:
+- [x] **Step 1: Testes** `datas.test.ts`:
   - `mesesEntre('2022-01','2026-02') === 50`; `('2023-07','2026-02') === 32`; `('2022-11','2023-07') === 9`; `('2022-01','2022-11') === 11`; `('2026-03', undefined, new Date(2026, 11, 20)) === 10`; `('2022-01', undefined, new Date(2026, 11, 20)) === 60`
   - `formatarDuracao(50,'pt') === '4 anos e 2 meses'`, `(10,'pt') === '10 meses'`, `(60,'pt') === '5 anos'`, `(13,'pt') === '1 ano e 1 mês'`, `(50,'en') === '4 years and 2 months'`, `(1,'en') === '1 month'`, `(50,'es') === '4 años y 2 meses'`, `(12,'es') === '1 año'`
   - `idade('2001-10-09', new Date(2026, 11, 20)) === 25`; `(…, new Date(2026, 9, 8)) === 24`; `(…, new Date(2026, 9, 9)) === 25`
   - `formatarMes('2026-03','pt') === 'mar. 2026'`, `('2026-03','en') === 'Mar 2026'`
-- [ ] **Step 2: Testes** `idioma.test.ts`: `(['en-US','pt-BR'], null) → 'en'`; `(['es-AR'], null) → 'es'`; `(['fr-FR'], null) → 'pt'`; `([], null) → 'pt'`; `(['pt-BR','en'], null) → 'pt'`; `(['en-US'], 'pt') → 'pt'`; `(['pt-BR'], 'es') → 'es'`; `(['en'], 'xx') → 'en'` (valor salvo inválido é ignorado).
-- [ ] **Step 3:** `npx vitest run` → FAIL (funções não existem).
-- [ ] **Step 4:** Implementar as funções. Palavras: pt `ano/anos/mês/meses`, junção `" e "`; en `year/years/month/months`, `" and "`; es `año/años/mes/meses`, `" y "`.
-- [ ] **Step 5:** `npx vitest run` → PASS.
-- [ ] **Step 6:** Commit `feat: contas de data e detecção de idioma`.
+- [x] **Step 2: Testes** `idioma.test.ts`: `(['en-US','pt-BR'], null) → 'en'`; `(['es-AR'], null) → 'es'`; `(['fr-FR'], null) → 'pt'`; `([], null) → 'pt'`; `(['pt-BR','en'], null) → 'pt'`; `(['en-US'], 'pt') → 'pt'`; `(['pt-BR'], 'es') → 'es'`; `(['en'], 'xx') → 'en'` (valor salvo inválido é ignorado).
+- [x] **Step 3:** `npx vitest run` → FAIL (funções não existem).
+- [x] **Step 4:** Implementar as funções. Palavras: pt `ano/anos/mês/meses`, junção `" e "`; en `year/years/month/months`, `" and "`; es `año/años/mes/meses`, `" y "`.
+- [x] **Step 5:** `npx vitest run` → PASS.
+- [x] **Step 6:** Commit `feat: contas de data e detecção de idioma`.
 
 ### Task 3: Dados, dicionário PT e i18n
 
