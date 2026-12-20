@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/pos-build.mjs",
     "preview": "astro preview --port 4321 --ignore-lock",
     "check": "astro check",
     "test": "vitest run",

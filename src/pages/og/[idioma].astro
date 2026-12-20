@@ -1,0 +1,103 @@
+---
+/**
+ * Arte de compartilhamento (Open Graph) 1200x630, uma por idioma.
+ * scripts/pos-build.mjs tira um print desta página pra dist/og/{idioma}.png e depois
+ * APAGA dist/og/{idioma}/ (a página não vai pro ar).
+ * Visual do hero: fundo índigo, nome, subtítulo, ondas em 4 camadas e o favicon "V em onda".
+ */
+import Onda from '../../components/Onda.astro';
+import { idiomas, localeDe, t, type Idioma } from '../../i18n';
+import { pessoa } from '../../data/pessoa';
+import { camadasHero } from '../../scripts/ondas';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return idiomas.map((idioma) => ({ params: { idioma } }));
+}
+
+const idioma = Astro.params.idioma as Idioma;
+const d = t(idioma);
+---
+<!doctype html>
+<html lang={localeDe(idioma)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{d.meta.ogTitulo}</title>
+  </head>
+  <body>
+    <main class="arte">
+      <img class="marca" src="/favicon.svg" alt="" width="72" height="72" />
+      <div class="miolo">
+        <p class="sub">{d.hero.subtitulo}</p>
+        <h1>{pessoa.nome}</h1>
+        <p class="site">{pessoa.siteCurto}</p>
+      </div>
+      <Onda camadas={camadasHero} class="ondas-og" />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--o1);
+  }
+  .arte {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    background: var(--o1);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .marca {
+    position: absolute;
+    top: 48px;
+    left: 56px;
+    border-radius: 16px;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.18);
+  }
+  .miolo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 40px;
+  }
+  .sub {
+    font-size: 30px;
+    opacity: 0.85;
+  }
+  h1 {
+    font-size: 120px;
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 14px 0 18px;
+  }
+  .site {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--o3);
+  }
+  .ondas-og {
+    --altura-onda: 190px;
+    flex: none;
+  }
+  /* Print parado: nada de deriva. */
+  .ondas-og svg {
+    animation: none !important;
+    /* 200% de largura, como no site (o global.css limita svg a 100%). */
+    max-width: none;
+  }
+</style>
