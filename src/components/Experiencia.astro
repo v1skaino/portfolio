@@ -1,10 +1,19 @@
 ---
 /**
- * STUB do esqueleto (Fase A). Preenchido pela Task 6 (Experiência: fio, ano grande, AmbuHelp, Ousion) do plano
- * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
- * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ * Experiência (Task 6): fio ondulado com estações, ano grande sticky (desktop), AmbuHelp
+ * (frentes + pills) e Ousion (barra de cargos, passagens, 20+ e lista de projetos).
+ * Portado de docs/prototipo/pagina.html. Empresas, datas e ids vêm de src/data/carreira.ts;
+ * todo texto vem do dicionário.
+ *
+ * Durações saem do build e src/scripts/datas-vivas.ts recalcula no navegador
+ * (atributos data-de, data-ate, data-total).
+ * Scripts da seção: fio.ts (fio + .aceso), ano.ts (ano grande), contador.ts (20+).
+ * `.visto` nos blocos vem de revelar.ts ([data-revelar]), importado pela Pagina.
  */
-import { t, type Idioma } from '../i18n';
+import { empresas, type AreaFabricaId, type FrenteId } from '../data/carreira';
+import { pessoa } from '../data/pessoa';
+import { negrito, preencher, primeiraMaiuscula, t, textoTecnologia, type Idioma } from '../i18n';
+import { formatarDuracao, formatarMes, mesesEntre } from '../lib/datas';
 
 interface Props {
   idioma: Idioma;
@@ -12,7 +21,792 @@ interface Props {
 
 const { idioma } = Astro.props;
 const d = t(idioma);
+const ex = d.experiencia;
+const hoje = new Date();
+
+const duracao = (de: string, ate?: string) => formatarDuracao(mesesEntre(de, ate, hoje), idioma);
+const periodo = (de: string, ate?: string) =>
+  ate
+    ? preencher(ex.periodo, { inicio: formatarMes(de, idioma), fim: formatarMes(ate, idioma) })
+    : preencher(ex.periodoAtual, { inicio: formatarMes(de, idioma) });
+
+const total = primeiraMaiuscula(duracao(pessoa.inicioCarreira), idioma);
+const subtitulo = preencher(negrito(ex.subtitulo), {
+  total: `<span data-total="${pessoa.inicioCarreira}">${total}</span>`,
+});
+
+// Ícones (traço) das frentes e das áreas da fábrica, iguais ao protótipo.
+const iconeFrente: Record<FrenteId, string> = {
+  web: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  android: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  backend:
+    '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>',
+  observabilidade: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  ia: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/>',
+};
+const iconeArea: Record<AreaFabricaId, string> = {
+  front: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  back: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/>',
+  mobile: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  arquitetura: '<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/>',
+  lideranca:
+    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.6.1 4.6 1.6 5.4 4.4"/>',
+};
+
+/** Ordem de entrada (--o) de cada pedaço do bloco, contínua como no protótipo. */
+function ordem() {
+  let i = 0;
+  return () => i++;
+}
+
+const primeira = empresas[0];
 ---
 <section class="exp" id="experiencia" aria-labelledby="t-exp">
-  <h2 id="t-exp">{d.experiencia.titulo}</h2>
+  <div class="exp-cabeca">
+    <h2 id="t-exp">{ex.titulo}</h2>
+    <p set:html={subtitulo} />
+  </div>
+
+  <div class="trilha" id="trilha">
+    <svg class="fio" id="fio" aria-hidden="true" focusable="false"
+      ><path class="base" id="fio-base"></path><path class="vivo" id="fio-vivo"></path><circle
+        class="ponta"
+        id="ponta"
+        r="6"></circle></svg
+    >
+
+    <div class="ano-col" aria-hidden="true">
+      <div class="ano">
+        <div class="rolo" id="rolo"><span>{primeira.anoGrande}</span></div>
+        <div class="onde" id="ano-onde">{primeira.nome}</div>
+      </div>
+    </div>
+
+    {
+      empresas.map((e) => {
+        const textos = ex.empresas[e.id] as { cargo?: string; sobre: string };
+        const o = ordem();
+        const cargosAntigoPrimeiro = [...(e.cargos ?? [])].reverse();
+        return (
+          <article class="bloco" data-ano={e.anoGrande} data-nome={e.nome} data-revelar>
+            <div class="estacao" />
+            <div class="conteudo">
+              <div class="quando entra" style={`--o:${o()}`}>
+                {periodo(e.inicio, e.fim)}{' '}
+                <span class="dura" data-de={e.inicio} data-ate={e.fim}>
+                  {duracao(e.inicio, e.fim)}
+                </span>
+              </div>
+              <h3 class="entra" style={`--o:${o()}`}>
+                {e.nome}
+              </h3>
+              {(() => {
+                const n = o();
+                return textos.cargo ? (
+                  <div class="cargo entra" style={`--o:${n}`}>
+                    {textos.cargo}
+                  </div>
+                ) : null;
+              })()}
+              <p class="descricao entra" style={`--o:${o()}`}>
+                {textos.sobre}
+              </p>
+
+              {e.frentes && (
+                <ul class="frentes">
+                  {e.frentes.map((f) => (
+                    <li class="entra" style={`--o:${o()}`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={iconeFrente[f]} />
+                      <div>
+                        <b>{ex.frentes[f].titulo}</b>
+                        <span>{ex.frentes[f].texto}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {e.tecnologias && (
+                <div class="tech entra" style={`--o:${o()}`}>
+                  {e.tecnologias.map((tec) => (
+                    <span>{textoTecnologia(tec, d)}</span>
+                  ))}
+                </div>
+              )}
+
+              {e.cargos && (
+                <div class="evolucao entra" style={`--o:${o()}`}>
+                  <div class="barra" aria-hidden="true">
+                    {cargosAntigoPrimeiro.map((c, i) => (
+                      <i style={`flex:${mesesEntre(c.inicio, c.fim)};--c:${c.cor};--d:${i}`} />
+                    ))}
+                  </div>
+                  <ol class="passagens">
+                    {e.cargos.map((c) => (
+                      <li>
+                        <i style={`background:${c.cor}`} aria-hidden="true" />
+                        <div class="cab">
+                          <b>{ex.cargos[c.id].titulo}</b>
+                          <span>{periodo(c.inicio, c.fim)}</span>
+                          <span class="dura" data-de={c.inicio} data-ate={c.fim}>
+                            {duracao(c.inicio, c.fim)}
+                          </span>
+                        </div>
+                        <p>{ex.cargos[c.id].texto}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              {e.totalProjetos && (
+                <div class="fabrica entra" style={`--o:${o()}`}>
+                  <div class="num">
+                    <span aria-hidden="true">
+                      <span data-conta={e.totalProjetos}>{e.totalProjetos}</span>+
+                    </span>
+                    <span class="sr-only">{e.totalProjetos}+</span>
+                    <small>{ex.fabrica.rotulo}</small>
+                  </div>
+                  {e.areasFabrica && (
+                    <ul>
+                      {e.areasFabrica.map((a) => (
+                        <li>
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={iconeArea[a]} />
+                          {ex.fabrica.areas[a]}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
+              {e.projetos && (
+                <>
+                  <h4 class="clientes-titulo entra" style={`--o:${o()}`}>
+                    {ex.projetosTitulo}
+                  </h4>
+                  <ul class="clientes">
+                    {e.projetos.map((p) => (
+                      <li class:list={['entra', { yeh: p.destaque }]} style={`--o:${o()}`}>
+                        <div>
+                          <b>{p.nome}</b>
+                          <small>{ex.projetos[p.id].setor}</small>
+                          {p.destaque && <span class="selo">{ex.seloDestaque}</span>}
+                        </div>
+                        <div>
+                          <span>{ex.projetos[p.id].texto}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
 </section>
+
+<script>
+  import '../scripts/fio';
+  import '../scripts/ano';
+  import '../scripts/contador';
+</script>
+
+<style>
+  .exp {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 40px 64px 60px;
+  }
+  .exp-cabeca {
+    padding-left: 120px;
+  }
+  .exp-cabeca h2 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--forte);
+  }
+  .exp-cabeca p {
+    font-size: 19px;
+    color: var(--sec);
+    margin-top: 8px;
+  }
+
+  /* ---------- trilha e fio ---------- */
+  .trilha {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px 1fr 280px;
+    margin-top: 64px;
+  }
+  .trilha > svg.fio {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 120px;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .fio path {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .fio .base {
+    stroke: var(--div);
+  }
+  .fio .vivo {
+    stroke: var(--o2);
+  }
+  .fio .ponta {
+    fill: var(--o2);
+    filter: drop-shadow(0 0 6px rgba(78, 85, 194, 0.7));
+  }
+  /* Sem JS o fio não é desenhado: uma linha reta lilás faz o papel dele. */
+  :global(html:not(.js)) .trilha::before {
+    content: '';
+    position: absolute;
+    left: 58.5px;
+    top: 21px;
+    bottom: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--o3);
+  }
+
+  .bloco {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    position: relative;
+  }
+  .bloco + .bloco {
+    margin-top: 112px;
+  }
+  .estacao {
+    justify-self: center;
+    margin-top: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--div);
+    position: relative;
+    z-index: 2;
+    transition:
+      border-color 0.4s,
+      transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .estacao::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--o2);
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .estacao::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--o2);
+    opacity: 0;
+  }
+  .bloco.aceso .estacao,
+  :global(html:not(.js)) .estacao {
+    border-color: var(--o2);
+    transform: scale(1.15);
+  }
+  .bloco.aceso .estacao::after,
+  :global(html:not(.js)) .estacao::after {
+    transform: scale(1);
+  }
+  .bloco.aceso .estacao::before {
+    animation: exp-anel 1.2s ease-out 1;
+  }
+  @keyframes exp-anel {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+
+  /* ---------- conteúdo ---------- */
+  .conteudo {
+    max-width: 680px;
+    min-width: 0;
+  }
+  .quando {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 16px;
+    color: var(--sec);
+    font-variant-numeric: tabular-nums;
+  }
+  .quando .dura {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--forte);
+    background: var(--o4);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .conteudo h3 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--forte);
+    margin-top: 8px;
+    line-height: 1.05;
+  }
+  .cargo {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+  .descricao {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--corpo);
+    margin-top: 14px;
+  }
+
+  .frentes {
+    list-style: none;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 32px;
+  }
+  .frentes li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+  }
+  .frentes svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--o2);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-top: 1px;
+  }
+  .frentes b {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .frentes span {
+    font-size: 15px;
+    color: var(--sec);
+    line-height: 1.5;
+  }
+
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .tech span {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--o4);
+    color: var(--forte);
+  }
+
+  /* ---------- evolução de cargo: barra proporcional ao tempo ---------- */
+  .evolucao {
+    margin-top: 26px;
+  }
+  .evolucao .barra {
+    display: flex;
+    gap: 4px;
+    height: 10px;
+  }
+  .evolucao .barra i {
+    display: block;
+    border-radius: 999px;
+    background: var(--o4);
+    position: relative;
+    overflow: hidden;
+  }
+  .evolucao .barra i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--c);
+    transform-origin: left;
+  }
+  .passagens {
+    list-style: none;
+    margin-top: 18px;
+    display: grid;
+    gap: 16px;
+  }
+  .passagens li {
+    display: grid;
+    grid-template-columns: 12px 1fr;
+    gap: 0 14px;
+  }
+  .passagens i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 7px;
+    grid-row: 1 / 3;
+  }
+  .passagens .cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+  .passagens b {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .passagens .cab > span:not(.dura) {
+    color: var(--sec);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  .passagens .dura {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forte);
+    background: var(--o4);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .passagens p {
+    grid-column: 2;
+    font-size: 16px;
+    color: var(--corpo);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* ---------- destaque da fábrica ---------- */
+  .fabrica {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 30px;
+    padding: 24px 0;
+    border-top: 1px solid var(--div);
+    border-bottom: 1px solid var(--div);
+  }
+  .fabrica .num {
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    color: var(--o2);
+    font-variant-numeric: tabular-nums;
+  }
+  .fabrica .num small {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--sec);
+    margin-top: 8px;
+  }
+  .fabrica ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .fabrica li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 9px 14px 9px 12px;
+    border-radius: 999px;
+    background: var(--o4);
+    color: var(--forte);
+  }
+  .fabrica li svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--o2);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- alguns dos projetos ---------- */
+  .clientes-titulo {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--sec);
+    margin-top: 30px;
+  }
+  .clientes {
+    list-style: none;
+    margin-top: 10px;
+    border-top: 1px solid var(--div);
+  }
+  .clientes li {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 20px;
+    padding: 16px 12px;
+    margin: 0 -12px;
+    border-bottom: 1px solid var(--div);
+    border-radius: 12px;
+    transition: background 0.25s;
+  }
+  .clientes li:hover {
+    background: #fff;
+  }
+  .clientes b {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .clientes small {
+    display: block;
+    font-size: 13px;
+    color: var(--sec);
+    margin-top: 2px;
+  }
+  .clientes span {
+    font-size: 16px;
+    color: var(--corpo);
+    line-height: 1.5;
+  }
+  .clientes li.yeh {
+    position: relative;
+  }
+  .clientes li.yeh::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--o2);
+  }
+  .clientes li.yeh .selo {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--o2);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* ---------- ano grande fixo na lateral ---------- */
+  .ano-col {
+    grid-column: 3;
+    grid-row: 1 / 99;
+    position: relative;
+  }
+  .ano {
+    position: sticky;
+    top: 38vh;
+    text-align: right;
+  }
+  .ano .rolo {
+    height: 168px;
+    position: relative;
+    clip-path: inset(0 -400px 0 -400px);
+  }
+  /* Os spans do rolo são criados pelo ano.ts (sem o atributo de escopo): :global. */
+  .ano .rolo :global(span) {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 132px;
+    line-height: 168px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--o4);
+    font-variant-numeric: tabular-nums;
+    transition:
+      transform 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      opacity 0.6s;
+  }
+  .ano .rolo :global(span.sai) {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  .ano .rolo :global(span.vem) {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  .ano .onde {
+    font-size: 15px;
+    color: var(--sec);
+    margin-top: 8px;
+    transition: opacity 0.3s;
+  }
+
+  /* Telas médias: o protótipo não tem; aperta a lateral pra sobrar espaço pro texto. */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .exp {
+      padding-inline: 40px;
+    }
+    .exp-cabeca {
+      padding-left: 90px;
+    }
+    .trilha {
+      grid-template-columns: 90px 1fr 170px;
+    }
+    .trilha > svg.fio {
+      width: 90px;
+    }
+    .bloco {
+      grid-template-columns: 90px 1fr;
+    }
+    :global(html:not(.js)) .trilha::before {
+      left: 43.5px;
+    }
+    .ano .rolo {
+      height: 110px;
+    }
+    .ano .rolo :global(span) {
+      font-size: 84px;
+      line-height: 110px;
+    }
+  }
+
+  /* ---------- celular ---------- */
+  @media (max-width: 760px) {
+    .exp {
+      padding: 24px 20px 40px;
+    }
+    .exp-cabeca {
+      padding-left: 0;
+    }
+    .exp-cabeca h2 {
+      font-size: 36px;
+    }
+    .exp-cabeca p {
+      font-size: 17px;
+    }
+    .trilha {
+      grid-template-columns: 30px 1fr;
+      margin-top: 40px;
+    }
+    .trilha > svg.fio {
+      width: 30px;
+    }
+    :global(html:not(.js)) .trilha::before {
+      left: 13.5px;
+      top: 15px;
+    }
+    .bloco {
+      grid-template-columns: 30px 1fr;
+    }
+    .bloco + .bloco {
+      margin-top: 72px;
+    }
+    .estacao {
+      width: 18px;
+      height: 18px;
+      border-width: 2.5px;
+      margin-top: 6px;
+    }
+    .ano-col {
+      display: none;
+    }
+    .conteudo {
+      padding-left: 10px;
+    }
+    .conteudo h3 {
+      font-size: 32px;
+    }
+    .cargo,
+    .descricao {
+      font-size: 16px;
+    }
+    .frentes {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .passagens .cab {
+      gap: 4px 10px;
+    }
+    .passagens b {
+      font-size: 16px;
+    }
+    .fabrica {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .fabrica .num {
+      font-size: 56px;
+    }
+    .fabrica li {
+      font-size: 14px;
+      padding: 8px 12px 8px 10px;
+    }
+    .clientes li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .clientes span {
+      font-size: 15px;
+    }
+  }
+
+  /* ---------- movimento: estados escondidos só com JS e sem "reduzir movimento" ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .entra {
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-delay: calc(var(--o, 0) * 70ms);
+    }
+    :global(html.js) .bloco:not(.visto) .entra {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .evolucao .barra i::after {
+      transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition-delay: calc(var(--d) * 250ms + 300ms);
+    }
+    :global(html.js) .bloco:not(.visto) .evolucao .barra i::after {
+      transform: scaleX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .estacao,
+    .estacao::after,
+    .ano .rolo :global(span),
+    .clientes li {
+      transition: none;
+    }
+    .bloco.aceso .estacao::before {
+      animation: none;
+    }
+  }
+</style>
