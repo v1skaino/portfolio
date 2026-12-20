@@ -16,7 +16,7 @@ export const es: Dicionario = {
     siteNome: 'Lucas Viscaino',
     cargo: 'Desarrollador full stack',
     resumo:
-      'Desarrollador full stack con experiencia en web, mobile y back-end. Trabajé en proyectos de bancos, gobierno, ERP y crédito, y hoy trabajo en el despacho de ambulancias en tiempo real.',
+      'Desarrollador full stack con experiencia en web, mobile y back-end. He participado en proyectos de bancos, gobierno, ERP y crédito, y hoy trabajo en el despacho de ambulancias en tiempo real.',
     curriculoMarkdown: 'CV en Markdown',
   },
   nav: {
@@ -76,7 +76,7 @@ export const es: Dicionario = {
     cargos: {
       senior: {
         titulo: 'Desarrollador Senior',
-        texto: 'Arquitecto front-end y tech lead del equipo, con foco en la experiencia de desarrollo.',
+        texto: 'Arquitecto front-end y tech lead del equipo, con enfoque en la experiencia de desarrollo.',
       },
       pleno: {
         titulo: 'Desarrollador Semi Senior',
@@ -125,7 +125,7 @@ export const es: Dicionario = {
       yehtime: {
         setor: 'herramienta interna',
         texto:
-          'La empresa pagaba Toggl para registrar horas. Creé una herramienta propia desde cero, se la presenté al equipo y reemplazó a Toggl en toda la empresa.',
+          'La empresa pagaba por Toggl para registrar horas. Creé una herramienta propia desde cero, se la presenté al equipo y reemplazó a Toggl en toda la empresa.',
       },
     },
     seloDestaque: 'iniciativa propia',
@@ -158,7 +158,7 @@ export const es: Dicionario = {
       ia: 'IA',
     },
     proxima:
-      '**¿No encontraste la tecnología que usas?** Dame una semana. Salir de la zona de confort es lo que más disfruto.',
+      '**¿No encontraste la tecnología que usas?** Dame una semana. Salir de la zona de confort es la parte que más disfruto.',
   },
   sobre: {
     titulo: 'Sobre mí',
@@ -171,7 +171,7 @@ export const es: Dicionario = {
       origem: {
         tema: 'De dónde vengo',
         texto:
-          'Mucho de lo que soy viene de casa. **Mi padre es mi ejemplo de vida**, un hombre que nunca le tuvo miedo al trabajo. Y **las mujeres de mi familia** me enseñaron a ser respetuoso y a buscar ser un mejor hombre cada día.',
+          'Mucho de lo que soy viene de casa. **Mi padre es mi ejemplo de vida**, un hombre que nunca le tuvo miedo al trabajo. Y **las mujeres de mi familia** me enseñaron a ser respetuoso y a buscar ser un hombre mejor cada día.',
       },
       lado: {
         tema: 'A mi lado',
@@ -181,7 +181,7 @@ export const es: Dicionario = {
       tatame: {
         tema: 'En el tatami',
         texto:
-          'El **Muay Thai** llegó a mi vida y se convirtió en pasión. Con **Mestre Reinaldo** aprendí que la disciplina se construye día a día y que el respeto va antes que cualquier golpe. Eso me lo llevo al trabajo y a la vida.',
+          'El **Muay Thai** llegó a mi vida y se convirtió en una pasión. Con **Mestre Reinaldo** aprendí que la disciplina se construye día a día y que el respeto viene antes que cualquier golpe. Eso me lo llevo al trabajo y a la vida.',
       },
     },
     fecho: {
@@ -199,10 +199,10 @@ export const es: Dicionario = {
     curso: 'Análisis y Desarrollo de Sistemas',
     periodo: '{inicio} a {fim}',
     texto:
-      'En la universidad junté la curiosidad con la base técnica, y salí con el título y un reconocimiento que me enorgullece.',
+      'En la universidad uní la curiosidad con la base técnica, y salí con el título y un reconocimiento que me enorgullece.',
     premio: {
       titulo: 'Aluno Top Uniso',
-      texto: 'Reconocido como uno de los mejores alumnos de la generación',
+      texto: 'Reconocido como uno de los alumnos destacados de su generación',
     },
     alt: {
       campus: 'Campus de la Universidade de Sorocaba',
@@ -235,7 +235,7 @@ export const es: Dicionario = {
       idiomas: 'Idiomas',
     },
     resumo:
-      'Desarrollador full stack con {anos} años de experiencia en web, mobile y back-end. Hoy trabajo en el despacho de ambulancias en tiempo real y he participado en proyectos de bancos, gobierno, ERP y crédito. Fui arquitecto front-end y tech lead, siempre con foco en entender el producto y resolver problemas reales de negocio.',
+      'Desarrollador full stack con {anos} años de experiencia en web, mobile y back-end. Hoy trabajo en el despacho de ambulancias en tiempo real y he participado en proyectos de bancos, gobierno, ERP y crédito. Fui arquitecto front-end y tech lead, siempre con enfoque en entender el producto y resolver problemas reales de negocio.',
     periodo: '{inicio} a {fim}',
     periodoAtual: '{inicio} a la fecha',
     ambuhelp: {
@@ -254,7 +254,7 @@ export const es: Dicionario = {
       rotulo: '{nome}, fábrica de software',
       local: 'Sorocaba, SP',
       itensSenior: [
-        'Arquitecto front-end y tech lead del equipo, con foco en la experiencia de desarrollo (DevEx) y la entrega continua.',
+        'Arquitecto front-end y tech lead del equipo, con enfoque en la experiencia de desarrollo (DevEx) y la entrega continua.',
         'Creé por iniciativa propia YehTime, herramienta interna de registro de horas que reemplazó a Toggl y fue adoptada por toda la empresa.',
       ],
       cargosAnteriores: {
@@ -279,7 +279,7 @@ export const es: Dicionario = {
     formacao: {
       curso: 'Tecnólogo en Análisis y Desarrollo de Sistemas (carrera universitaria)',
       instituicao: '{instituicao} ({sigla})',
-      itens: ['Premio Aluno Top Uniso, como uno de los mejores alumnos de la generación.'],
+      itens: ['Premio Aluno Top Uniso, por estar entre los alumnos destacados de su generación.'],
     },
     competencias: {
       grupos: {
