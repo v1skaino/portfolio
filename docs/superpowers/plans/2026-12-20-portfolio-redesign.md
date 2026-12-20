@@ -135,10 +135,10 @@ README.md, docs/readme/*.png
 - `stack: Tech[]` com `{ nome: string, icone: { tipo: 'simple', slug: string } | { tipo: 'arquivo', nome: 'java' | 'openclaw' }, areas: Area[] }`, as 28 tecnologias e áreas exatamente como no protótipo; `Area = 'front'|'mobile'|'back'|'dados'|'cloud'|'ia'`
 - `softskills: SoftSkillId[]` (10, ordem do protótipo; as 5 primeiras na linha de cima)
 
-- [ ] **Step 1:** Preencher `pt.ts` com **todos** os textos do protótipo (`docs/prototipo/pagina.html`) e do currículo (`docs/prototipo/curriculo.html`), literalmente. `en.ts` e `es.ts` começam como cópia de `pt.ts` com `// TODO-traducao` no topo (a Task 10 substitui).
-- [ ] **Step 2: Teste** `i18n.test.ts`: as chaves profundas de `en` e `es` são iguais às de `pt`; `negrito('a **b** <c>') === 'a <b>b</b> &lt;c&gt;'`; `stack.length === 28` e nenhum `nome` repetido; contagens por área: front 8, mobile 5, back 7, dados 4, cloud 4, ia 3; todo `simple` slug existe no pacote `simple-icons`.
-- [ ] **Step 3:** `npx vitest run && npx astro check` → PASS.
-- [ ] **Step 4:** Commit `feat: dados da carreira e dicionário em português`.
+- [x] **Step 1:** Preencher `pt.ts` com **todos** os textos do protótipo (`docs/prototipo/pagina.html`) e do currículo (`docs/prototipo/curriculo.html`), literalmente. `en.ts` e `es.ts` começam como cópia de `pt.ts` com `// TODO-traducao` no topo (a Task 10 substitui).
+- [x] **Step 2: Teste** `i18n.test.ts`: as chaves profundas de `en` e `es` são iguais às de `pt`; `negrito('a **b** <c>') === 'a <b>b</b> &lt;c&gt;'`; `stack.length === 28` e nenhum `nome` repetido; contagens por área: front 8, mobile 5, back 7, dados 4, cloud 4, ia 3; todo `simple` slug existe no pacote `simple-icons`.
+- [x] **Step 3:** `npx vitest run && npx astro check` → PASS.
+- [x] **Step 4:** Commit `feat: dados da carreira e dicionário em português`.
 
 ### Task 4: Layout, `<head>`, favicon e idioma automático
 
