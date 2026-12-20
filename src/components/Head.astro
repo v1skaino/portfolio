@@ -1,0 +1,93 @@
+---
+/**
+ * <head> completo de uma página do site (SEO, Open Graph, Twitter, ícones, JSON-LD).
+ * Usado por src/layouts/Base.astro.
+ */
+import { empresas, formacao } from '../data/carreira';
+import { pessoa } from '../data/pessoa';
+import { tecnologiasPrincipais } from '../data/stack';
+import { idiomas, localeDe, ogLocaleDe, rotaCvMarkdown, rotaDe, t, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const d = t(idioma);
+const site = pessoa.site;
+const url = `${site}${rotaDe(idioma)}`;
+const imagem = `${site}/og/${idioma}.png`;
+const atual = empresas.find((e) => !e.fim);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}/#pessoa`,
+      name: pessoa.nome,
+      jobTitle: d.meta.cargo,
+      description: d.meta.resumo,
+      url,
+      image: imagem,
+      ...(atual ? { worksFor: { '@type': 'Organization', name: atual.nome } } : {}),
+      alumniOf: { '@type': 'CollegeOrUniversity', name: formacao.instituicao, alternateName: formacao.sigla },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: pessoa.endereco.cidade,
+        addressRegion: pessoa.endereco.estado,
+        addressCountry: pessoa.endereco.pais,
+      },
+      sameAs: [pessoa.linkedin, pessoa.github],
+      knowsAbout: tecnologiasPrincipais,
+      knowsLanguage: pessoa.idiomasFalados,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#site`,
+      name: d.meta.siteNome,
+      url: `${site}/`,
+      inLanguage: idiomas.map(localeDe),
+      author: { '@id': `${site}/#pessoa` },
+    },
+  ],
+};
+---
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{d.meta.titulo}</title>
+<meta name="description" content={d.meta.descricao} />
+<meta name="author" content={pessoa.nome} />
+<link rel="canonical" href={url} />
+{idiomas.map((i) => <link rel="alternate" hreflang={localeDe(i)} href={`${site}${rotaDe(i)}`} />)}
+<link rel="alternate" hreflang="x-default" href={`${site}/`} />
+<link rel="alternate" type="text/markdown" href={rotaCvMarkdown(idioma)} title={d.meta.curriculoMarkdown} />
+
+<meta name="theme-color" content="#2b2f7a" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={d.meta.siteNome} />
+<meta property="og:title" content={d.meta.ogTitulo} />
+<meta property="og:description" content={d.meta.ogDescricao} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={imagem} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={d.meta.ogImagemAlt} />
+<meta property="og:locale" content={ogLocaleDe(idioma)} />
+{idiomas.filter((i) => i !== idioma).map((i) => <meta property="og:locale:alternate" content={ogLocaleDe(i)} />)}
+<meta property="profile:first_name" content="Lucas" />
+<meta property="profile:last_name" content="Viscaino" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={d.meta.ogTitulo} />
+<meta name="twitter:description" content={d.meta.ogDescricao} />
+<meta name="twitter:image" content={imagem} />
+<meta name="twitter:image:alt" content={d.meta.ogImagemAlt} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

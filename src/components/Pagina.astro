@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+---
+<Base idioma={idioma}>
+  <main id="conteudo"></main>
+</Base>

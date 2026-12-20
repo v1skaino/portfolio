@@ -26,3 +26,13 @@
   --div: #e6e7f5;
   --sobre: #ecedfa;
 }
+
+/* Troca de idioma entre rotas com View Transitions nativas (Firefox troca seco). */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

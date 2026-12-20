@@ -6,6 +6,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4321',
+    // Navegador em português por padrão, pra raiz não redirecionar pela detecção de idioma.
+    locale: 'pt-BR',
   },
   webServer: {
     command: 'npm run preview',
