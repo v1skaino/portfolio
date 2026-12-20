@@ -75,8 +75,12 @@ describe('cvMarkdown', () => {
     expect(md).toContain(`## ${t('en').cv.secoes.experiencia}\n`);
   });
 
-  // en.ts ainda é cópia do PT (TODO-traducao); liga sozinho quando a Task 10 traduzir.
-  it.skipIf(t('en').cv.secoes.experiencia === t('pt').cv.secoes.experiencia)('EN: contém ## Experience', () => {
-    expect(cvMarkdown(montarCV('en', HOJE))).toContain('## Experience');
+  it('EN: contém ## Experience e idiomas verdadeiros', () => {
+    const md = cvMarkdown(montarCV('en', HOJE));
+    expect(md).toContain('## Experience');
+    expect(md).toContain('Portuguese: native');
+    expect(md).toContain('English: intermediate');
+    expect(md).not.toMatch(/Spanish|Español|Espanhol/i);
+    expect(md).not.toContain('{');
   });
 });
