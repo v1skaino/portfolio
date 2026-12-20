@@ -126,6 +126,9 @@ const camadas = [
     }
   }
   @media (prefers-reduced-motion: no-preference) {
+    .letreiro {
+      will-change: transform;
+    }
     .letreiro.um {
       animation: letreiro 60s linear infinite;
     }

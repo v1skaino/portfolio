@@ -52,7 +52,7 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
         }
       </ul>
       <p class="proxima-tech">
-        <span class="mais-tile" aria-hidden="true"></span>
+        <span class="mais-tile" aria-hidden="true"><span class="mais-borda"></span></span>
         <span set:html={negrito(d.stack.proxima)} />
       </p>
     </div>
@@ -246,6 +246,15 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
     border: 2px dashed var(--o3);
     position: relative;
   }
+  /* Borda escura por cima da clara: o "respira" só mexe em opacity e transform (compositor),
+     sem repintar a cada quadro como faria animando border-color. */
+  .mais-borda {
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px dashed var(--o2);
+    opacity: 0;
+  }
   .mais-tile::before,
   .mais-tile::after {
     content: '';
@@ -264,12 +273,20 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
   @media (prefers-reduced-motion: no-preference) {
     .mais-tile {
       animation: respira 2.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .mais-borda {
+      animation: respira-borda 2.8s ease-in-out infinite;
     }
   }
   @keyframes respira {
     50% {
-      border-color: var(--o2);
       transform: rotate(6deg);
+    }
+  }
+  @keyframes respira-borda {
+    50% {
+      opacity: 1;
     }
   }
 

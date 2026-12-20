@@ -85,11 +85,15 @@ export function iniciarFio(trilha: HTMLElement): void {
     },
     { passive: true },
   );
+  // O ResizeObserver já chama monta() uma vez logo depois do primeiro layout; medir aqui na
+  // carga forçaria um layout síncrono (apontado pelo Lighthouse como "forced reflow").
   if ('ResizeObserver' in window) new ResizeObserver(() => monta()).observe(trilha);
-  else addEventListener('resize', monta);
+  else {
+    addEventListener('resize', monta);
+    requestAnimationFrame(monta);
+  }
   document.fonts?.ready.then(monta);
   reduz.addEventListener?.('change', atualiza);
-  monta();
 }
 
 const trilha = document.getElementById('trilha');

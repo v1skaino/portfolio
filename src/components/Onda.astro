@@ -66,6 +66,7 @@ const { camadas, largura = 2880, altura = 170, class: classe } = Astro.props;
   @media (prefers-reduced-motion: no-preference) {
     .camada svg {
       animation: deriva var(--t) linear infinite;
+      will-change: transform;
     }
     .camada svg.inv {
       animation-name: deriva-inv;

@@ -80,7 +80,8 @@ export function iniciarSeletor(raiz: ParentNode = document): void {
   addEventListener('scroll', agendar, { passive: true });
   addEventListener('resize', agendar, { passive: true });
   addEventListener('hashchange', agendar);
-  atualizarHrefs();
+  // No próximo quadro: medir as seções logo na carga forçava um layout síncrono.
+  agendar();
 
   function marcar(alvo: HTMLAnchorElement) {
     for (const a of links) a.setAttribute('aria-pressed', String(a === alvo));

@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://viscaino.dev',
   trailingSlash: 'ignore',
+  // CSS embutido no HTML: sem folha de estilo bloqueando a primeira pintura (~270ms no celular).
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en', 'es'],

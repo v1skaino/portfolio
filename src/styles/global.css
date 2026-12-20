@@ -134,6 +134,10 @@ html {
     transform: translateX(0);
   }
 }
+/* Animações infinitas pausadas fora da tela (src/scripts/pausar-fora.ts marca o bloco com data-fora). */
+[data-fora] :is(.camada svg, .letreiro, .mais-tile, .mais-borda) {
+  animation-play-state: paused !important;
+}
 /* Faixa de brilho que atravessa (botão do hero, prêmio da Formação). Use com left: -70% no início. */
 @keyframes brilho {
   to {
