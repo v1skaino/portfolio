@@ -28,6 +28,9 @@ export function distanciaDoCentro(topo: number, base: number, centro: number): n
 
 /** Id da seção mais perto do centro da tela, ou null se for o topo (sem hash). */
 function secaoAtual(): string | null {
+  // Com o hero ainda ocupando o terço de cima da tela, a pessoa está no topo: sem hash.
+  const topo = document.getElementById('topo');
+  if (topo && topo.getBoundingClientRect().bottom > innerHeight / 3) return null;
   const centro = innerHeight / 2;
   let melhor: string | null = null;
   let menor = Infinity;

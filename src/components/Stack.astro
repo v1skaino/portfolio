@@ -92,6 +92,8 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
     margin: 44px 0 0 120px;
   }
   .filtros {
+    /* Contém o texto .sr-only das contagens; sem isso ele escapa da faixa rolável e estica a página no celular. */
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;

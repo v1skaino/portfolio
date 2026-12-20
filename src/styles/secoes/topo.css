@@ -353,10 +353,6 @@
   --altura-onda: 170px;
   margin: 0 -64px;
 }
-/* O global.css limita svg a max-width: 100%; a onda precisa dos 200% pra deriva não abrir buraco. */
-.topo .ondas-hero .camada svg {
-  max-width: none;
-}
 @media (max-width: 760px) {
   .topo .ondas-hero {
     --altura-onda: 120px;

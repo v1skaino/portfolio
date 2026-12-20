@@ -62,16 +62,9 @@ button {
   font: inherit;
 }
 
-/* ---------- scroll suave só sem "reduzir movimento" ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* ---------- rolagem suave: feita em src/scripts/rolagem-suave.ts, só nos links internos ---------- */
+html {
+  scroll-behavior: auto;
 }
 
 /* ---------- foco de teclado visível em tudo que é clicável ---------- */

@@ -58,6 +58,8 @@ const { camadas, largura = 2880, altura = 170, class: classe } = Astro.props;
     left: 0;
     bottom: 0;
     width: 200%;
+    /* O global.css limita svg a 100%; a onda precisa dos 200% pra deriva não abrir buraco. */
+    max-width: none;
     height: 100%;
     display: block;
   }
