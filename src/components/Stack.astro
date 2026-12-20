@@ -340,12 +340,18 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
       height: 32px;
     }
     .nm {
-      font-size: 11.5px;
-      overflow-wrap: anywhere;
+      font-size: 11px;
+      letter-spacing: -0.01em;
     }
     .proxima-tech {
       font-size: 15px;
       gap: 14px;
+    }
+  }
+  /* Só em telas muito estreitas o nome pode quebrar no meio (senão "OpenTelemetry" racha em 390px). */
+  @media (max-width: 340px) {
+    .nm {
+      overflow-wrap: anywhere;
     }
   }
 </style>

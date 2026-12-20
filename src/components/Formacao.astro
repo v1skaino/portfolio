@@ -74,6 +74,9 @@ const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: fo
 <style>
   .formacao {
     padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
+    /* Em telas maiores que 1440px o conteúdo para de esticar e fica centralizado (na 1440 nada muda). */
+    max-width: 1440px;
+    margin-inline: auto;
   }
   .form-grade {
     margin-left: 120px;

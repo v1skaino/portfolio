@@ -202,7 +202,7 @@ export const es: Dicionario = {
       'En la universidad uní la curiosidad con la base técnica, y salí con el título y un reconocimiento que me enorgullece.',
     premio: {
       titulo: 'Aluno Top Uniso',
-      texto: 'Reconocido como uno de los alumnos destacados de su generación',
+      texto: 'Reconocido como uno de los alumnos destacados de mi generación',
     },
     alt: {
       campus: 'Campus de la Universidade de Sorocaba',
@@ -279,7 +279,7 @@ export const es: Dicionario = {
     formacao: {
       curso: 'Tecnólogo en Análisis y Desarrollo de Sistemas (carrera universitaria)',
       instituicao: '{instituicao} ({sigla})',
-      itens: ['Premio Aluno Top Uniso, por estar entre los alumnos destacados de su generación.'],
+      itens: ['Premio Aluno Top Uniso, por estar entre los alumnos destacados de mi generación.'],
     },
     competencias: {
       grupos: {

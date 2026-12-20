@@ -237,6 +237,12 @@ README.md, docs/readme/*.png
 - [ ] **Step 2:** Rodar → corrigir o que falhar → PASS.
 - [ ] **Step 3:** `npx lighthouse http://localhost:4321/ --form-factor=mobile --only-categories=performance,accessibility,seo,best-practices --quiet --chrome-flags=--headless --output=json --output-path=./lighthouse.json` com `npm run preview` rodando; esperado ≥ 95 em Performance e Acessibilidade e 100 em SEO. Não commitar o JSON.
 - [ ] **Step 4:** Comparação visual: abrir protótipo e site lado a lado (desktop e 390px) seção por seção; corrigir divergências.
+- [ ] **Step 4b (pedidos do Lucas após o Lighthouse de 2026-12-20):**
+  - **Ritmo vertical único:** tokens em `global.css` (`--espaco-secao: 96px` desktop / `64px` celular; `--espaco-pos-onda` igual em todas as transições onda → título; `--espaco-titulo` título → conteúdo) aplicados em todas as seções. Teste: medir, em 1440 e 390px, a distância do topo de cada seção (ou do fim da onda) até o `h2`; todas iguais (±2px). Hoje variam de 40 a 120px.
+  - **Tempo bloqueado no celular (TBT 4,97s, Performance 68):** investigar com trace; suspeita principal: animações infinitas (deriva das ondas em SVGs de 2880px, letreiro). Pausar animações fora da tela (`IntersectionObserver` + `animation-play-state`), `will-change: transform` só onde anima, e reduzir pontos do path das ondas. Meta: Performance ≥ 95 no celular.
+  - **Contraste:** `--sec #6b7287` sobre `#f6f6fc` dá 4,45:1; escurecer o token pra passar de 4,5:1 (ex.: `#656b80`) sem mudar a cara.
+  - **Nome acessível com o texto visível:** seletor (`aria-label` precisa conter "PT"/"EN"/"ES") e botão do currículo (precisa conter "Currículo"), nos três idiomas.
+  - Rodar o Lighthouse de novo e mostrar ao Lucas antes/depois (68/96 → ?), com print das seções antes/depois do ajuste de espaçamento.
 - [ ] **Step 5:** Commit `fix: ajustes de celular, acessibilidade e performance`.
 
 ### Task 12: README com manual de marca

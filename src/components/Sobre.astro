@@ -105,6 +105,9 @@ const ondaB = 'M0 50 C 220 22, 420 78, 640 48 S 1000 24, 1200 52 V70 H0Z';
   }
   .sobre-miolo {
     padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
+    /* Em telas maiores que 1440px o conteúdo para de esticar e fica centralizado (na 1440 nada muda). */
+    max-width: 1440px;
+    margin-inline: auto;
   }
   .sobre-grade {
     display: grid;

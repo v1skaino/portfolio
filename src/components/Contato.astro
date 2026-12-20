@@ -89,6 +89,9 @@ const baixar = preencher(d.a11y.baixarEm, { idioma: d.a11y.nomeIdioma });
   .fb-dentro {
     /* +1px: compensa o margin-top: -1px do .fb-corpo. */
     padding: calc(var(--espaco-pos-onda) + 1px) 64px 0 184px;
+    /* Em telas maiores que 1440px o conteúdo para de esticar e fica centralizado (na 1440 nada muda). */
+    max-width: 1440px;
+    margin-inline: auto;
     display: grid;
     grid-template-columns: 1fr 1.1fr;
     gap: 64px;
