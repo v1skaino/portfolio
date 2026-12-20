@@ -73,14 +73,15 @@ const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: fo
 
 <style>
   .formacao {
-    padding: 72px 64px 120px;
+    padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
   }
   .form-grade {
     margin-left: 120px;
     display: grid;
     grid-template-columns: 1.05fr 1fr;
     gap: 72px;
-    align-items: center;
+    /* Foto e título alinhados em cima: o espaço da onda até o título é o mesmo das outras seções. */
+    align-items: start;
   }
   .form-foto {
     position: relative;
@@ -135,7 +136,7 @@ const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: fo
     letter-spacing: -0.02em;
     color: var(--forte);
     line-height: 1.15;
-    margin-top: 26px;
+    margin-top: calc(var(--espaco-subtitulo) * 2);
   }
   .form-meta {
     display: flex;
@@ -287,7 +288,7 @@ const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: fo
   /* ---------- celular ---------- */
   @media (max-width: 760px) {
     .formacao {
-      padding: 48px 20px 64px;
+      padding: var(--espaco-pos-onda) 20px var(--espaco-secao);
     }
     .form-grade {
       grid-template-columns: 1fr;
@@ -309,7 +310,6 @@ const periodo = preencher(d.formacao.periodo, { inicio: formacao.inicio, fim: fo
     }
     .form-texto h3 {
       font-size: 24px;
-      margin-top: 16px;
     }
     .form-texto p {
       font-size: 16px;

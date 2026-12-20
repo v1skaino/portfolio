@@ -220,7 +220,7 @@ const primeira = empresas[0];
   .exp {
     max-width: 1280px;
     margin-inline: auto;
-    padding: 40px 64px 60px;
+    padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
   }
   .exp-cabeca {
     padding-left: 120px;
@@ -234,7 +234,7 @@ const primeira = empresas[0];
   .exp-cabeca p {
     font-size: 19px;
     color: var(--sec);
-    margin-top: 8px;
+    margin-top: var(--espaco-subtitulo);
   }
 
   /* ---------- trilha e fio ---------- */
@@ -242,7 +242,7 @@ const primeira = empresas[0];
     position: relative;
     display: grid;
     grid-template-columns: 120px 1fr 280px;
-    margin-top: 64px;
+    margin-top: var(--espaco-titulo);
   }
   .trilha > svg.fio {
     position: absolute;
@@ -701,7 +701,7 @@ const primeira = empresas[0];
   /* ---------- celular ---------- */
   @media (max-width: 760px) {
     .exp {
-      padding: 24px 20px 40px;
+      padding: var(--espaco-pos-onda) 20px var(--espaco-secao);
     }
     .exp-cabeca {
       padding-left: 0;
@@ -714,7 +714,7 @@ const primeira = empresas[0];
     }
     .trilha {
       grid-template-columns: 30px 1fr;
-      margin-top: 40px;
+      margin-top: var(--espaco-titulo);
     }
     .trilha > svg.fio {
       width: 30px;

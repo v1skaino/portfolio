@@ -39,6 +39,25 @@
   --div: #e6e7f5; /* linhas finas */
   --sobre: #ecedfa; /* fundo do Sobre */
   --corpo: #4a5470; /* parágrafos longos */
+
+  /* Ritmo vertical: os mesmos espaços em todas as seções (testado em tests/e2e/ritmo.spec.ts). */
+  --espaco-secao: 96px; /* fim do conteúdo de uma seção até a próxima onda ou seção */
+  --espaco-pos-onda: 64px; /* fim da onda (ou início da seção) até o título */
+  --espaco-titulo: 48px; /* bloco do título (h2 + subtítulo) até o conteúdo */
+  --espaco-subtitulo: 16px; /* h2 até o subtítulo logo abaixo */
+}
+@media (max-width: 760px) {
+  :root {
+    --espaco-secao: 64px;
+    --espaco-pos-onda: 40px;
+    --espaco-titulo: 32px;
+    --espaco-subtitulo: 12px;
+  }
+}
+/* Títulos de seção com entrelinha justa: a caixa do h2 começa onde a letra começa,
+   então o espaço medido é o espaço que se vê. */
+:where(#experiencia, #stack, #sobre, #formacao, #contato) h2 {
+  line-height: 1.1;
 }
 
 /* ---------- reset complementar (o preflight do Tailwind já zera margens e listas) ---------- */

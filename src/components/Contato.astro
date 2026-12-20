@@ -74,7 +74,6 @@ const baixar = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
 <style>
   .fim-b {
     position: relative;
-    margin-top: 40px;
   }
   .fim-b :global(.fb-ondas) {
     --altura-onda: 150px;
@@ -88,7 +87,8 @@ const baixar = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
     margin-top: -1px;
   }
   .fb-dentro {
-    padding: 20px 64px 0 184px;
+    /* +1px: compensa o margin-top: -1px do .fb-corpo. */
+    padding: calc(var(--espaco-pos-onda) + 1px) 64px 0 184px;
     display: grid;
     grid-template-columns: 1fr 1.1fr;
     gap: 64px;
@@ -276,7 +276,7 @@ const baixar = preencher(d.a11y.baixarCurriculo, { idioma: d.a11y.nomeIdioma });
     .fb-dentro {
       grid-template-columns: 1fr;
       gap: 32px;
-      padding: 12px 20px 0;
+      padding: calc(var(--espaco-pos-onda) + 1px) 20px 0;
     }
     h2 {
       font-size: 44px;

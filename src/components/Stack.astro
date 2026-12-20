@@ -65,7 +65,7 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
 
 <style>
   .stack {
-    padding: 56px 64px 80px;
+    padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
   }
   /* Mesma largura útil do protótipo (site de 1232px dentro da moldura de 1280). */
   .stack-dentro {
@@ -84,12 +84,12 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
   .stack-cabeca p {
     font-size: 19px;
     color: var(--sec);
-    margin-top: 8px;
+    margin-top: var(--espaco-subtitulo);
   }
 
   /* ---------- filtros ---------- */
   .mosaico-wrap {
-    margin: 44px 0 0 120px;
+    margin: var(--espaco-titulo) 0 0 120px;
   }
   .filtros {
     /* Contém o texto .sr-only das contagens; sem isso ele escapa da faixa rolável e estica a página no celular. */
@@ -293,7 +293,7 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
   /* ---------- celular ---------- */
   @media (max-width: 760px) {
     .stack {
-      padding: 40px 20px 56px;
+      padding: var(--espaco-pos-onda) 20px var(--espaco-secao);
     }
     .stack-cabeca {
       padding-left: 0;
@@ -305,7 +305,7 @@ const filtros: { id: 'todas' | Area; rotulo: string; total: number }[] = [
       font-size: 17px;
     }
     .mosaico-wrap {
-      margin: 28px 0 0;
+      margin: var(--espaco-titulo) 0 0;
     }
     .filtros {
       flex-wrap: nowrap;

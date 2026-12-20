@@ -104,7 +104,7 @@ const ondaB = 'M0 50 C 220 22, 420 78, 640 48 S 1000 24, 1200 52 V70 H0Z';
     transform: scaleY(-1);
   }
   .sobre-miolo {
-    padding: 40px 64px 120px;
+    padding: var(--espaco-pos-onda) 64px var(--espaco-secao);
   }
   .sobre-grade {
     display: grid;
@@ -248,7 +248,8 @@ const ondaB = 'M0 50 C 220 22, 420 78, 640 48 S 1000 24, 1200 52 V70 H0Z';
   /* ---------- celular ---------- */
   @media (max-width: 760px) {
     .sobre-miolo {
-      padding: 24px 20px 64px;
+      /* A pilha de fotos vem antes do título e a foto fica 22px abaixo do topo do palco. */
+      padding: calc(var(--espaco-pos-onda) - 22px) 20px var(--espaco-secao);
     }
     .sobre-grade {
       grid-template-columns: 1fr;
@@ -277,7 +278,6 @@ const ondaB = 'M0 50 C 220 22, 420 78, 640 48 S 1000 24, 1200 52 V70 H0Z';
     }
     h2 {
       font-size: 36px;
-      margin-top: 8px;
     }
     .capitulo {
       min-height: 52vh;
