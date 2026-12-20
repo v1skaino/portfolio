@@ -1,0 +1,485 @@
+/*
+ * Topo (hero, menu, seletor de idioma). Portado de docs/prototipo/pagina.html.
+ * Importado por src/components/Topo.astro. Tudo preso em .topo pra não vazar pras outras seções.
+ *
+ * Regra de ouro: estados escondidos de animação só sob html.js + prefers-reduced-motion: no-preference.
+ */
+
+/* ---------- estrutura ---------- */
+.topo {
+  position: relative;
+  background: var(--o1);
+  color: #fff;
+  padding: 26px 64px 0;
+}
+.topo nav {
+  /* Acima do .hero (z 2): o menu do celular fica dentro do nav. */
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 16px;
+}
+.topo .menu {
+  grid-column: 2;
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  opacity: 0.9;
+}
+
+/* ---------- hero ---------- */
+.topo .hero {
+  text-align: center;
+  padding: 72px 0 24px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.topo .hero-inner {
+  display: contents;
+}
+.topo .hero .onde {
+  font-size: 17px;
+  opacity: 0.85;
+}
+.topo .hero h1 {
+  font-size: clamp(52px, 7.2vw, 104px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 12px 0 20px;
+}
+.topo .hero .texto {
+  font-size: 20px;
+  line-height: 1.55;
+  max-width: 26em;
+  opacity: 0.92;
+}
+
+/* ---------- botões ---------- */
+.topo .acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.topo .acoes a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    box-shadow 0.3s,
+    color 0.35s;
+}
+.topo .acoes .p {
+  background: #fff;
+  color: var(--forte);
+}
+.topo .acoes .s {
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+.topo .acoes a:active {
+  transform: scale(0.96) !important;
+}
+.topo .acoes .p:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.45);
+}
+.topo .acoes .p::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: -70%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(78, 85, 194, 0.18), transparent);
+}
+.topo .acoes .s::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fff;
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.topo .acoes .s:hover {
+  color: var(--forte);
+  transform: translateY(-3px);
+}
+.topo .acoes .s:hover::before {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+
+/* ---------- menu: sublinhado ondulado ---------- */
+.topo .menu a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 0;
+  display: inline-block;
+  transition: opacity 0.25s;
+}
+.topo .menu:hover a {
+  opacity: 0.7;
+}
+.topo .menu a:hover,
+.topo .menu a:focus-visible {
+  opacity: 1;
+}
+.topo .menu a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%23a7ace6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 20px 6px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.topo .menu a:hover::after,
+.topo .menu a:focus-visible::after {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- seletor de idioma com a "gota" ---------- */
+.topo .seletor {
+  grid-column: 3;
+  justify-self: end;
+  position: relative;
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.topo .seletor a {
+  position: relative;
+  z-index: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.43;
+  transition: color 0.35s;
+}
+/* Sem JS (e fora da animação) o próprio link marcado é a pílula branca. */
+.topo .seletor a[aria-pressed='true'] {
+  background: #fff;
+  color: var(--forte);
+}
+.topo .seletor .gota {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: #fff;
+  transition:
+    left 0.5s cubic-bezier(0.6, 0, 0.2, 1.2),
+    width 0.5s cubic-bezier(0.6, 0, 0.2, 1.2);
+}
+.topo .seletor.animando .gota {
+  display: block;
+}
+.topo .seletor.animando a[aria-pressed='true'] {
+  background: transparent;
+}
+.topo .seletor .gota.esticando {
+  transition:
+    left 0.5s cubic-bezier(0.6, 0, 0.2, 1.2),
+    width 0.25s ease;
+}
+.topo .seletor .gota.parada {
+  transition: none;
+}
+
+/* ---------- hambúrguer (só no celular, e só com JS) ---------- */
+.topo .hamb {
+  display: none;
+}
+
+/* =================== CELULAR =================== */
+@media (max-width: 760px) {
+  .topo {
+    padding: 16px 20px 0;
+  }
+  .topo nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topo .seletor {
+    z-index: 31;
+  }
+  .topo .hero {
+    padding: 52px 0 8px;
+  }
+  .topo .hero .onde {
+    font-size: 15px;
+  }
+  .topo .hero h1 {
+    font-size: 46px;
+    margin: 10px 0 16px;
+  }
+  .topo .hero .texto {
+    font-size: 17px;
+  }
+  .topo .acoes {
+    margin-top: 26px;
+  }
+  .topo .acoes a {
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+
+  /* Sem JS: nada de botão; os links ficam numa linha embaixo do seletor. */
+  html:not(.js) .topo nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  html:not(.js) .topo .menu {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 14px;
+  }
+
+  /* Com JS: botão de duas linhas que abre a tela índigo em círculo. */
+  html.js .topo .hamb {
+    display: grid;
+    gap: 6px;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    position: relative;
+    z-index: 31;
+  }
+  .topo .hamb i {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.4s cubic-bezier(0.6, 0, 0.2, 1.3);
+  }
+  .topo .hamb[aria-expanded='true'] i:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .topo .hamb[aria-expanded='true'] i:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  html.js .topo .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: var(--o1);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 32px;
+    opacity: 1;
+    /* Fechado: fora do Tab e do leitor de tela, depois que o círculo fecha. */
+    visibility: hidden;
+    clip-path: circle(0 at 42px 38px);
+    transition:
+      clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      visibility 0s linear 0.6s;
+  }
+  html.js .topo .menu.aberto {
+    visibility: visible;
+    clip-path: circle(150% at 42px 38px);
+    transition:
+      clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      visibility 0s;
+  }
+  html.js .topo .menu a {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.4s,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  html.js .topo .menu.aberto a {
+    opacity: 1;
+    transform: none;
+  }
+  html.js .topo .menu.aberto li:nth-child(2) a {
+    transition-delay: 0.08s;
+  }
+  html.js .topo .menu.aberto li:nth-child(3) a {
+    transition-delay: 0.16s;
+  }
+  html.js .topo .menu.aberto li:nth-child(4) a {
+    transition-delay: 0.24s;
+  }
+  html.js .topo .menu.aberto:hover a {
+    opacity: 1;
+  }
+}
+
+/* ---------- ondas do hero (depois do bloco do celular por causa da cascata) ---------- */
+.topo .ondas-hero {
+  --altura-onda: 170px;
+  margin: 0 -64px;
+}
+/* O global.css limita svg a max-width: 100%; a onda precisa dos 200% pra deriva não abrir buraco. */
+.topo .ondas-hero .camada svg {
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .topo .ondas-hero {
+    --altura-onda: 120px;
+    margin: 0 -20px;
+  }
+}
+
+/* ---------- troca de idioma: View Transitions (gota fica nítida, textos se desfazem) ---------- */
+.topo nav {
+  view-transition-name: topo-nav;
+}
+.topo .seletor {
+  view-transition-name: topo-seletor;
+}
+.topo .hero {
+  view-transition-name: topo-hero;
+}
+
+/* ---------- movimento ---------- */
+@keyframes hero-sobe {
+  from {
+    transform: translateY(120px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes hero-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-afunda {
+  to {
+    transform: translateY(calc(var(--p) * 1px));
+  }
+}
+@keyframes hero-sai {
+  to {
+    transform: translateY(-70px);
+    opacity: 0.2;
+  }
+}
+@keyframes hero-onda-linha {
+  to {
+    background-position: 20px 0;
+  }
+}
+@keyframes hero-desfaz {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@keyframes hero-refaz {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Abertura: ondas sobem e o texto aparece. Pulada na troca de idioma (html.sem-abertura). */
+  html.js:not(.sem-abertura) .topo .ondas-hero {
+    animation: hero-sobe 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  html.js:not(.sem-abertura) .topo .hero-inner > * {
+    animation: hero-aparece 0.6s ease 0.7s both;
+  }
+  html.js:not(.sem-abertura) .topo .hero-inner > .acoes {
+    animation-delay: 0.9s;
+  }
+
+  /* Scroll: camadas afundam em velocidades diferentes e o conteúdo sobe e esmaece. */
+  @supports (animation-timeline: scroll()) {
+    .topo .camada {
+      animation: hero-afunda linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 640px;
+    }
+    .topo .hero {
+      animation: hero-sai linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 560px;
+    }
+  }
+
+  .topo .menu a:hover::after,
+  .topo .menu a:focus-visible::after {
+    animation: hero-onda-linha 1.2s linear infinite;
+  }
+  .topo .acoes .p:hover::after {
+    animation: brilho 0.8s ease 1 forwards;
+  }
+
+  ::view-transition-old(topo-nav),
+  ::view-transition-old(topo-hero) {
+    animation: hero-desfaz 0.35s ease both;
+  }
+  ::view-transition-new(topo-nav),
+  ::view-transition-new(topo-hero) {
+    animation: hero-refaz 0.4s ease 0.25s both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topo .seletor .gota,
+  .topo .seletor a,
+  .topo .menu,
+  .topo .menu a,
+  .topo .menu a::after,
+  .topo .hamb i,
+  .topo .acoes a,
+  .topo .acoes .s::before {
+    transition: none !important;
+  }
+}
