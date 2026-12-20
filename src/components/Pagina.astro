@@ -1,13 +1,42 @@
 ---
+/**
+ * Página inteira de um idioma. Usada por src/pages/index.astro, en/index.astro e es/index.astro.
+ * Ordem das seções igual ao protótipo. Arquivo compartilhado: a Fase B NÃO edita.
+ *
+ * Marcos: header (Topo) > main#conteudo (Experiência ... Formação) > footer (Contato + rodapé).
+ */
 import Base from '../layouts/Base.astro';
-import type { Idioma } from '../i18n';
+import Contato from './Contato.astro';
+import Experiencia from './Experiencia.astro';
+import Faixa from './Faixa.astro';
+import Formacao from './Formacao.astro';
+import Sobre from './Sobre.astro';
+import Stack from './Stack.astro';
+import Topo from './Topo.astro';
+import { t, type Idioma } from '../i18n';
 
 interface Props {
   idioma: Idioma;
 }
 
 const { idioma } = Astro.props;
+const d = t(idioma);
 ---
 <Base idioma={idioma}>
-  <main id="conteudo"></main>
+  <a class="pular" href="#conteudo">{d.a11y.pularConteudo}</a>
+  <Topo idioma={idioma} />
+  <main id="conteudo" tabindex="-1">
+    <Experiencia idioma={idioma} />
+    <Faixa idioma={idioma} />
+    <Stack idioma={idioma} />
+    <Sobre idioma={idioma} />
+    <Formacao idioma={idioma} />
+  </main>
+  <Contato idioma={idioma} />
 </Base>
+
+<script>
+  // Scripts compartilhados por várias seções (o Astro empacota e inclui uma vez só).
+  import '../scripts/revelar';
+  import '../scripts/datas-vivas';
+</script>

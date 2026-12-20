@@ -1,38 +1,164 @@
+/*
+ * CSS COMPARTILHADO do site: tokens, fonte, reset, foco, movimento, View Transitions e pills.
+ * O CSS de cada seção mora no próprio componente (<style> do .astro, com :global() quando
+ * precisar) ou em src/styles/secoes/<secao>.css importado pelo componente.
+ *
+ * Regra de ouro: estados escondidos de animação (opacity: 0, clip-path fechado etc.) só valem
+ * sob `html.js` E `@media (prefers-reduced-motion: no-preference)`. Sem JS, ou com
+ * "reduzir movimento", todo conteúdo tem que aparecer parado.
+ */
 @import 'tailwindcss';
 @import '@fontsource-variable/figtree';
 
+/* Tokens também como utilitários do Tailwind: bg-o1, text-sec, border-div, font-sans... */
 @theme {
   --color-o1: #2b2f7a;
   --color-o2: #4e55c2;
   --color-o3: #a7ace6;
   --color-o4: #dfe1f6;
+  --color-forte: #2b2f7a;
   --color-fundo: #f6f6fc;
   --color-texto: #2e3a59;
   --color-sec: #6b7287;
   --color-div: #e6e7f5;
   --color-sobre: #ecedfa;
-  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-corpo: #4a5470;
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, sans-serif;
 }
 
+/* Tokens com os nomes do protótipo (var(--o1) etc.), pra portar o CSS sem traduzir nada. */
 :root {
-  --o1: #2b2f7a;
-  --o2: #4e55c2;
-  --o3: #a7ace6;
-  --o4: #dfe1f6;
+  --o1: #2b2f7a; /* índigo forte: fundos escuros e títulos */
+  --o2: #4e55c2; /* índigo médio: destaques e ícones */
+  --o3: #a7ace6; /* lilás */
+  --o4: #dfe1f6; /* lilás claro: pills */
   --forte: #2b2f7a;
-  --fundo: #f6f6fc;
+  --fundo: #f6f6fc; /* fundo claro */
   --texto: #2e3a59;
-  --sec: #6b7287;
-  --div: #e6e7f5;
-  --sobre: #ecedfa;
+  --sec: #6b7287; /* texto secundário */
+  --div: #e6e7f5; /* linhas finas */
+  --sobre: #ecedfa; /* fundo do Sobre */
+  --corpo: #4a5470; /* parágrafos longos */
 }
 
-/* Troca de idioma entre rotas com View Transitions nativas (Firefox troca seco). */
+/* ---------- reset complementar (o preflight do Tailwind já zera margens e listas) ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img,
+svg {
+  max-width: 100%;
+}
+button {
+  font: inherit;
+}
+
+/* ---------- scroll suave só sem "reduzir movimento" ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- foco de teclado visível em tudo que é clicável ---------- */
+:where(a, button, [role='button'], [tabindex]):focus-visible {
+  outline: 3px solid var(--o2);
+  outline-offset: 3px;
+}
+/* Sobre fundo índigo, use a classe .foco-claro no contêiner. */
+.foco-claro :where(a, button, [tabindex]):focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- link "Pular para o conteúdo" ---------- */
+.pular {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--forte);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pular:focus {
+  top: 16px;
+}
+
+/* ---------- pills (a "tag" do site inteiro) ---------- */
+.pill {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--o4);
+  color: var(--forte);
+}
+/* Pill pequena de duração ("4 anos e 2 meses"). */
+.pill-dura {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--o4);
+  color: var(--forte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- keyframes compartilhados ---------- */
+/* Ondas (src/components/Onda.astro). */
+@keyframes deriva {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes deriva-inv {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+/* Faixa de brilho que atravessa (botão do hero, prêmio da Formação). Use com left: -70% no início. */
+@keyframes brilho {
+  to {
+    left: 130%;
+  }
+}
+
+/* ---------- troca de idioma entre rotas: View Transitions nativas (Firefox troca seco) ---------- */
 @view-transition {
   navigation: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

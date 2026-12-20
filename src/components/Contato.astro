@@ -1,0 +1,18 @@
+---
+/**
+ * STUB do esqueleto (Fase A). Preenchido pela Task 9 (Contato e rodapé: ondas, LinkedIn, GitHub, Currículo, voltar ao topo) do plano
+ * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
+ * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ */
+import { t, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const d = t(idioma);
+---
+<footer class="fim-b" id="contato">
+  <h2>{d.contato.titulo}</h2>
+</footer>

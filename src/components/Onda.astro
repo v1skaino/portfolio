@@ -1,0 +1,72 @@
+---
+/**
+ * Ondas em camadas (pronto, esqueleto da Fase A). Paths gerados no build, sem JS no cliente.
+ *
+ * Uso:
+ *   import { camadasHero } from '../scripts/ondas';
+ *   <Onda camadas={camadasHero} class="ondas-hero" />
+ *
+ * Estrutura gerada (igual ao protótipo): div.ondas > div.camada (--p) > svg (--t, .inv) > path
+ * - Altura: 170px por padrão; mude com a variável CSS `--altura-onda` na classe que você passar.
+ * - Deriva horizontal infinita (keyframes `deriva`/`deriva-inv` em global.css), parada em "reduzir movimento".
+ * - `--p` de cada camada fica disponível pra animação de afundar no scroll (Task 5 define).
+ */
+import { gerarOnda, type CamadaOnda } from '../scripts/ondas';
+
+interface Props {
+  camadas: CamadaOnda[];
+  /** Largura do viewBox (o SVG ocupa 200% da largura do contêiner). */
+  largura?: number;
+  /** Altura do viewBox. */
+  altura?: number;
+  class?: string;
+}
+
+const { camadas, largura = 2880, altura = 170, class: classe } = Astro.props;
+---
+<div class:list={['ondas', classe]} aria-hidden="true">
+  {
+    camadas.map((c) => (
+      <div class="camada" style={`--p:${c.afunda ?? 0}`}>
+        <svg
+          class:list={{ inv: c.inverso }}
+          style={`--t:${c.duracao}s`}
+          viewBox={`0 0 ${largura} ${altura}`}
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <path d={gerarOnda(c.base, c.amp, c.fase, largura, altura)} style={`fill:${c.cor}`} />
+        </svg>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .ondas {
+    position: relative;
+    height: var(--altura-onda, 170px);
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .camada {
+    position: absolute;
+    inset: 0;
+  }
+  .camada svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .camada svg {
+      animation: deriva var(--t) linear infinite;
+    }
+    .camada svg.inv {
+      animation-name: deriva-inv;
+    }
+  }
+</style>

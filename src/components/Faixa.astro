@@ -1,0 +1,18 @@
+---
+/**
+ * STUB do esqueleto (Fase A). Preenchido pela Task 7 (Faixa "Além do código": letreiro de soft skills; sem id) do plano
+ * (docs/superpowers/plans/2026-12-20-portfolio-redesign.md).
+ * Mantenha o elemento raiz, o id e a prop `idioma`; o resto é livre.
+ */
+import { t, type Idioma } from '../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const d = t(idioma);
+---
+<div class="faixa">
+  <p class="chamada">{d.faixa.chamada}</p>
+</div>
