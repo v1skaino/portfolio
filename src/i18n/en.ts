@@ -8,9 +8,9 @@ export const en: Dicionario = {
   meta: {
     titulo: 'Lucas Viscaino | Full stack developer',
     descricao:
-      'Lucas Viscaino, full stack developer. Experience in web, mobile and back-end, across a software consultancy and product companies.',
+      'Lucas Viscaino, full stack developer. Experience in web, mobile and back-end, spanning software consulting and product development.',
     ogTitulo: 'Lucas Viscaino | Full stack developer',
-    ogDescricao: 'Experience in web, mobile and back-end, across a software consultancy and product companies.',
+    ogDescricao: 'Experience in web, mobile and back-end, spanning software consulting and product development.',
     ogImagemAlt: 'Lucas Viscaino, full stack developer',
     siteNome: 'Lucas Viscaino',
     cargo: 'Full stack developer',
@@ -32,14 +32,14 @@ export const en: Dicionario = {
   },
   experiencia: {
     titulo: 'Experience',
-    subtitulo: '{total} across a software consultancy and product companies.',
-    periodo: '{inicio} to {fim}',
-    periodoAtual: '{inicio} to present',
+    subtitulo: '{total} spanning software consulting and product development.',
+    periodo: '{inicio} - {fim}',
+    periodoAtual: '{inicio} - Present',
     empresas: {
       ambuhelp: {
         cargo: 'Software Engineer, full stack',
         sobre:
-          'Medical transportation marketplace. Hospitals and health insurers request the transfer, dispatch centers assign it and ambulance companies carry it out.',
+          'Medical transport marketplace. Hospitals and health insurers request patient transport, dispatch centers assign it and ambulance companies carry it out.',
       },
       ousion: {
         sobre:
@@ -57,7 +57,7 @@ export const en: Dicionario = {
       },
       backend: {
         titulo: 'Serverless back-end',
-        texto: 'Quoting, payments, vendors and notifications.',
+        texto: 'Quoting, payments, providers and notifications.',
       },
       observabilidade: {
         titulo: 'Observability',
@@ -99,7 +99,7 @@ export const en: Dicionario = {
     projetos: {
       safra: {
         setor: 'banking, through Orbitall',
-        texto: 'Mobile developer on the Safra Cartões internet banking app, built with React Native.',
+        texto: 'Mobile developer on the Safra Cartões online banking app, built with React Native.',
       },
       uno: {
         setor: 'ERP',
@@ -113,7 +113,7 @@ export const en: Dicionario = {
       },
       bmp: {
         setor: 'banking',
-        texto: "Front-end developer on BMP's internet banking, on the collections team.",
+        texto: "Front-end developer on BMP's online banking platform, on the collections team.",
       },
       alesp: {
         setor: 'government, through Atlantic Solutions',
@@ -123,7 +123,7 @@ export const en: Dicionario = {
       yehtime: {
         setor: 'internal tool',
         texto:
-          'The company was paying for Toggl to track hours. I built our own tool from scratch, presented it to the team, and it replaced Toggl across the entire company.',
+          'The company was paying for Toggl to track hours. I built an in-house tool from scratch, presented it to the team, and it replaced Toggl across the entire company.',
       },
     },
     seloDestaque: 'self-initiated',
@@ -174,7 +174,7 @@ export const en: Dicionario = {
       lado: {
         tema: 'By my side',
         texto:
-          "By my side is **my wife**. She is the one I share plans, achievements and hard days with, and much of what I'm building today has her support and care behind it.",
+          "By my side is **my wife**. She is the one I share my plans, achievements and hard days with, and much of what I'm building today has her support and care behind it.",
       },
       tatame: {
         tema: 'On the mat',
@@ -195,7 +195,7 @@ export const en: Dicionario = {
   formacao: {
     titulo: 'Education',
     curso: 'Systems Analysis and Development',
-    periodo: '{inicio} to {fim}',
+    periodo: '{inicio} - {fim}',
     texto:
       'College is where my curiosity met a solid technical foundation, and I left with my degree and an award I am proud of.',
     premio: {
@@ -210,7 +210,7 @@ export const en: Dicionario = {
   },
   contato: {
     titulo: "Let's talk",
-    texto: "Reach out on LinkedIn and let's talk. My personal projects are on GitHub.",
+    texto: 'Send me a message on LinkedIn. My personal projects are on GitHub.',
     links: {
       linkedin: { titulo: 'LinkedIn', detalhe: 'Lucas Viscaino' },
       github: { titulo: 'GitHub', detalhe: 'v1skaino' },
@@ -239,12 +239,12 @@ export const en: Dicionario = {
     ambuhelp: {
       cargo: 'Software Engineer, Full Stack',
       local: 'Remote',
-      descricao: 'Medical transportation marketplace connecting hospitals and health insurers with ambulance companies.',
+      descricao: 'Medical transport marketplace connecting hospitals and health insurers with ambulance companies.',
       itens: [
         'Build the web platform for dispatch centers (React, TypeScript, Vite), with real-time tracking of incidents and missions, scheduling and team chat.',
         'Build the native Android app for drivers (Kotlin), with mission management, live status, location tracking and notifications.',
-        'Develop the domain-driven serverless back-end (Deno, PostgreSQL) for quoting, payments, vendor integrations and notifications.',
-        'Own observability with Datadog (metrics, dashboards, logs and traces) and investigate production incidents.',
+        'Develop the domain-driven serverless back-end (Deno, PostgreSQL) for quoting, payments, provider integrations and notifications.',
+        'Implement observability with Datadog (metrics, dashboards, logs and traces) and investigate production incidents.',
         "Build AI agents and the harness that supports them, integrated into the product and the team's workflow; contribute to architecture decisions and technical standards.",
       ],
     },
@@ -253,21 +253,21 @@ export const en: Dicionario = {
       local: 'Sorocaba, SP',
       itensSenior: [
         'Front-end architect and tech lead, focused on developer experience (DevEx) and continuous delivery.',
-        'Built YehTime on my own initiative, an internal time-tracking tool that replaced Toggl and was adopted company-wide.',
+        'Built YehTime, an internal time-tracking tool, on my own initiative; it replaced Toggl and was adopted company-wide.',
       ],
       cargosAnteriores: {
-        pleno: 'Coding standards, code review and helping lead the team.',
-        junior: 'Built web applications with React and TypeScript on client projects.',
+        pleno: 'coding standards, code review and helping lead the team.',
+        junior: 'built web applications with React and TypeScript on client projects.',
       },
       projetosTitulo: 'Key projects (over {total} at the consultancy)',
       projetos: {
-        safra: { rotulo: 'Safra Cartões (via Orbitall)', texto: 'internet banking app in React Native.' },
+        safra: { rotulo: 'Safra Cartões (via Orbitall)', texto: 'online banking app in React Native.' },
         uno: {
           rotulo: 'UNO ERP',
           texto: 'front-end architect on the migration of a legacy ERP to Vue 3, defining the architecture standards.',
         },
         sinky: { rotulo: 'Sinky', texto: 'full stack developer on an AI-assisted credit and risk analysis platform.' },
-        bmp: { rotulo: 'BMP', texto: 'front-end for the internet banking platform, on the collections team.' },
+        bmp: { rotulo: 'BMP', texto: 'front-end for the online banking platform, on the collections team.' },
         alesp: {
           rotulo: 'ALESP (via Atlantic Solutions)',
           texto: 'front-end in jQuery and JavaScript for the São Paulo State Legislative Assembly.',
@@ -275,7 +275,7 @@ export const en: Dicionario = {
       },
     },
     formacao: {
-      curso: 'Undergraduate Degree in Systems Analysis and Development (Tecnólogo)',
+      curso: 'Technologist Degree in Systems Analysis and Development',
       instituicao: '{instituicao} ({sigla})',
       itens: ['Aluno Top Uniso award, recognized as one of the top students in my class.'],
     },
